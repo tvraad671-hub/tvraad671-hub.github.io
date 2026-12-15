@@ -503,6 +503,25 @@ details.ssn summary span{display:inline-flex;align-items:center;gap:5px;vertical
 .renBox .rb button{flex:1 1 140px;width:auto;margin:0;min-height:44px;font-size:16px}
 .renBox .rb .big{box-shadow:0 3px 0 var(--kick2)}
 .renBox .hint{grid-column:1/-1;margin:0}
+/* club logos loaded from a file */
+.mSet .row .ghost{margin:0;min-height:38px;font-size:14px}
+.lgBox{grid-template-columns:1fr}
+.lgBox input{direction:ltr;text-align:left;font-weight:600;font-size:15px}
+.lgBox .hint{font-size:14px;line-height:1.7}
+#lgMsg.ok{color:#5be3b0}
+#lgMsg.bad{color:#ffb35c}
+#lgReset.warn{border-color:#ffb35c;color:#ffb35c}
+.lgPrev{display:grid;gap:8px;margin:0 0 4px}
+.lgL{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.05)}
+.lgL b{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.lgL small{color:#a7b4f0;font-size:13px}
+.lgL .cr{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 100%}
+.lgHelp ol{margin:8px 0 0;padding-inline-start:22px;line-height:1.8;font-size:14px}
+.lgHelp code{direction:ltr;unicode-bidi:isolate;padding:0 5px;border-radius:5px;background:rgba(7,10,34,.6);font-size:13px}
+.lgIds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 12px;margin:8px 0 0;font-size:13px}
+.lgIds h5{grid-column:1/-1;margin:8px 0 2px;font-size:14px;color:var(--gold)}
+.lgIds span{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid var(--line)}
+.lgIds code{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body class="menu">
@@ -588,6 +607,10 @@ details.ssn summary span{display:inline-flex;align-items:center;gap:5px;vertical
         <div class="row"><span>الجو</span>
           <div class="seg" id="wxSeg"><button data-v="clear">صافي</button><button data-v="rain">مطر</button><button data-v="snow">ثلج</button></div>
         </div>
+        <div class="row"><span>الشعارات</span>
+          <button class="ghost" id="logoOpen">⤓ تنزيل الشعارات</button>
+          <p class="hint" id="logoHint"></p>
+        </div>
         <div class="carSum" id="carSum" hidden></div>
         <button class="big" id="startBtn">التالي: التشكيلة</button>
         <button class="ghost" id="carNew" hidden></button>
@@ -626,6 +649,33 @@ details.ssn summary span{display:inline-flex;align-items:center;gap:5px;vertical
     <div id="roEd" hidden></div>
     <div class="cards" id="roCards"></div>
     <button class="ghost" id="roBack">رجوع</button>
+  </div>
+</div>
+
+<div id="logos" class="screen">
+  <div class="card wide">
+    <div class="seHead"><div><h2>شعارات الأندية</h2><p id="lgSub"></p></div></div>
+    <div class="renBox lgBox">
+      <label>رابط ملف الشعارات (ZIP)<input id="lgUrl" type="url" inputmode="url" placeholder="https://…/logos.zip" autocomplete="off" spellcheck="false"></label>
+      <div class="rb"><button class="big" id="lgGet">⤓ تنزيل الشعارات</button><button class="ghost" id="lgFileB">📁 من الجهاز</button></div>
+      <input type="file" id="lgFile" accept=".zip,.json,application/zip,application/json" hidden>
+      <p class="hint" id="lgMsg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="lgPrev" id="lgPrev"></div>
+    <details class="help lgHelp">
+      <summary>شلون أسوّي ملف الشعارات؟</summary>
+      <ol>
+        <li>سوّي مجلد وحط بيه صورة لكل نادي (PNG أو JPG أو WEBP أو SVG). الصورة المربعة بخلفية شفافة تطلع أحلى.</li>
+        <li>سمّي كل صورة برمز النادي (مثل <code>liv.png</code>) أو باسمه مثل ما مكتوب باللعبة (مثل <code>ليفربول.png</code>). الرموز كلها بالقائمة تحت.</li>
+        <li>اضغط المجلد ZIP وسمّيه <code>logos.zip</code>، وارفعه بمستودع GitHub جنب <code>index.html</code>. هيج الزر يشتغل بدون ما تلصق رابط. وإذا الملف بمكان ثاني، الصق رابطه المباشر فوك.</li>
+        <li>روابط Google Drive ما تشتغل لأن المتصفح يمنعها. نزّل الملف للجهاز وافتحه من «من الجهاز».</li>
+        <li>الشعارات تنحفظ بهذا الجهاز بس. الملف الجديد يحل محل القديم، والنادي اللي ما إله صورة يبقى بشعاره الأصلي.</li>
+      </ol>
+      <p class="hint">تكدر تستعمل ملف JSON هم، بيه الصور مكتوبة data URL: <code>{"logos":{"liv":"data:image/png;base64,…"}}</code></p>
+      <div class="lgIds" id="lgIds"></div>
+    </details>
+    <button class="ghost" id="lgReset">رجّع الشعارات الأصلية</button>
+    <button class="ghost" id="lgBack">رجوع</button>
   </div>
 </div>
 
@@ -5046,8 +5096,8 @@ function updHUD(){
   if(owns!==ownsShown&&!document.body.classList.contains('cel')){ownsShown=owns;$('bPass').textContent=owns?'تمرير':'قطع';$('bShoot').textContent=owns?'شوت':'تبديل';$('bThru').textContent=owns?'بينية':'ضغط';document.body.classList.toggle('def',!owns);}
 }
 function showScreen(id){
-  for(const n of['menu','squad','pause','over','half','season','career','roster'])$(n).classList.toggle('on',n===id);
-  document.body.classList.toggle('menu',id==='menu'||id==='season'||id==='career'||id==='roster'||(id==='squad'&&sqMode==='pre'));
+  for(const n of['menu','squad','pause','over','half','season','career','roster','logos'])$(n).classList.toggle('on',n===id);
+  document.body.classList.toggle('menu',id==='menu'||id==='season'||id==='career'||id==='roster'||id==='logos'||(id==='squad'&&sqMode==='pre'));
   document.body.classList.toggle('playing',!id);
 }
 function syncSeg(){
@@ -5127,6 +5177,8 @@ const lastName=n=>n.split(' ').slice(-1)[0];
 // they nod to the clubs without copying their official crests.
 let crestN=0;
 function crestSVG(c,s){
+  const lu=c&&LOGO.u[c.id]; // a logo the player loaded from a file takes the place of the built-in crest
+  if(lu)return'<svg class="crest" viewBox="0 0 40 46" width="'+s+'" height="'+Math.round(s*1.15)+'" aria-hidden="true" focusable="false"><image href="'+lu+'" width="40" height="46" preserveAspectRatio="xMidYMid meet"/></svg>';
   const id='cr'+(++crestN),sh='M3 3h34v17c0 13-8 20-17 24C11 40 3 33 3 20z',inn='M5.2 5.2h29.6v14.8c0 11.2-7 17.4-14.8 21C12.2 37.4 5.2 31.2 5.2 20z';
   const clip=d=>'<clipPath id="'+id+'">'+d+'</clipPath><g clip-path="url(#'+id+')">';
   let b='';
@@ -5195,6 +5247,243 @@ function genCrest(c,id){
     '<path d="'+S[1]+'" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".5"/>'+sym;
 }
 const crestHTML=c=>crestSVG(c,26);
+
+// ---------- club logos from a file ----------
+// The game ships only its own original crests. A player can load a logo pack of their own, from a link or from the
+// device: a ZIP of images (or a JSON of data URLs), each named after a club's id or its name. Every image is drawn
+// into a small PNG and kept on this device (IndexedDB), and crestSVG() shows it in place of the built-in crest on
+// every screen. A club with no image keeps its own crest.
+// The field starts with logos.zip next to index.html: put the pack there (same site, so no link to paste and nothing
+// for the browser to block). A player can still paste any other link.
+const LOGO_URL='logos.zip';
+const lgDefault=()=>{if(!LOGO_URL)return'';try{return new URL(LOGO_URL,location.href).href;}catch(e){return LOGO_URL;}};
+const LOGO={u:{},n:0,src:'',at:0};
+const LG_MAX=40*1024*1024,LG_IMG=4*1024*1024,LG_FILES=600,LG_W=160,LG_H=184;
+const LG_EXT={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml',avif:'image/avif'};
+const lgErr=m=>Object.assign(new Error(m),{lg:1});
+let lgBusy=false,lgResetArm=false;
+// one small key-value store: 'pack' -> {v, at, src, logos:{clubId: Blob}}
+function ldb(mode,f){
+  return new Promise((res,rej)=>{
+    let q;try{q=indexedDB.open('tooba-logos',1);}catch(e){return rej(e);}
+    q.onupgradeneeded=()=>q.result.createObjectStore('p');
+    q.onerror=()=>rej(q.error);q.onblocked=()=>rej(new Error('blocked'));
+    q.onsuccess=()=>{
+      const db=q.result;
+      try{
+        const tx=db.transaction('p',mode),r=f(tx.objectStore('p'));
+        tx.oncomplete=()=>{db.close();res(r&&r.result);};
+        tx.onerror=tx.onabort=()=>{db.close();rej(tx.error||new Error('tx'));};
+      }catch(e){db.close();rej(e);}
+    };
+  });
+}
+// file names are matched loosely: case, spaces/dashes/underscores, Arabic diacritics and the hamza/taa-marbuta/yaa forms
+const lgKey=s=>String(s||'').normalize('NFKD').toLowerCase()
+  .replace(/[̀-ًͯ-ٰٟـ]/g,'').replace(/ة/g,'ه').replace(/[ىی]/g,'ي').replace(/ک/g,'ك')
+  .replace(/[\s_.\-]+/g,' ').trim();
+const lgStem=n=>String(n).split('/').pop().replace(/\.[a-z0-9]{2,5}$/i,'');
+function lgIndex(){
+  const m=new Map(),add=(k,id)=>{k=lgKey(k);if(k&&!m.has(k))m.set(k,id);};
+  for(const id in CMAP)add(id,id);
+  for(const id in CMAP){const o=CORIG[id]||{};add(o.n,id);add(o.s,id);add(CMAP[id].name,id);add(CMAP[id].short,id);}
+  return m;
+}
+async function lgInflate(u8,type){
+  const rd=new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),parts=[];let len=0;
+  for(;;){
+    const{done,value}=await rd.read();if(done)break;
+    len+=value.byteLength;if(len>LG_IMG){rd.cancel().catch(()=>{});throw lgErr('big');}
+    parts.push(value);
+  }
+  return new Blob(parts,{type});
+}
+// a small ZIP reader: the central directory, then each image stored or deflated (no ZIP64, no encryption)
+async function lgUnzip(buf){
+  const dv=new DataView(buf),n=buf.byteLength,out=[],td=new TextDecoder();
+  let e=-1;for(let i=n-22;i>=Math.max(0,n-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break;}
+  if(e<0)throw lgErr('ملف الـZIP خربان أو ما نزل كامل.');
+  const cnt=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+  if(cnt>LG_FILES)throw lgErr('بالملف هواية ملفات ('+cnt+'). خلّي بيه صور الأندية بس.');
+  for(let k=0;k<cnt;k++){
+    if(p+46>n||dv.getUint32(p,true)!==0x02014b50)throw lgErr('ملف الـZIP خربان أو ما نزل كامل.');
+    const fl=dv.getUint16(p+8,true),m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),us=dv.getUint32(p+24,true),
+      nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=td.decode(new Uint8Array(buf,p+46,Math.min(nl,n-p-46)));p+=46+nl+xl+cl;
+    const base=name.split('/').pop(),ext=((base.match(/\.([a-z0-9]+)$/i)||[])[1]||'').toLowerCase();
+    if(!base||/(^|\/)(__MACOSX|\.)/.test(name)||!LG_EXT[ext])continue; // folders, macOS extras and non-images
+    if(m===8&&typeof DecompressionStream!=='function')throw lgErr('متصفحك قديم وما يفتح ملفات ZIP. حدّث المتصفح، أو استعمل ملف JSON.');
+    if((fl&1)||(m!==0&&m!==8)||us>LG_IMG||lo+30>n||dv.getUint32(lo,true)!==0x04034b50){out.push({name:base,bad:1});continue;}
+    const s=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);
+    if(s+cs>n){out.push({name:base,bad:1});continue;}
+    const raw=new Uint8Array(buf,s,cs);
+    try{out.push({name:base,blob:m===0?new Blob([raw],{type:LG_EXT[ext]}):await lgInflate(raw,LG_EXT[ext])});}
+    catch(err){out.push({name:base,bad:1});}
+  }
+  return out;
+}
+// {"logos":{"liv":"data:image/png;base64,…"}} (or the same map without "logos")
+function lgJson(buf){
+  let j;try{j=JSON.parse(new TextDecoder().decode(buf));}catch(e){throw lgErr('ملف الـJSON بيه غلط بالكتابة.');}
+  const map=j&&typeof j==='object'?(j.logos&&typeof j.logos==='object'?j.logos:j):null,out=[];
+  for(const k of Object.keys(map||{}).slice(0,LG_FILES)){
+    const v=map[k],t=typeof v==='string'&&v.length<LG_IMG*1.4&&v.match(/^data:(image\/(?:png|jpe?g|webp|gif|svg\+xml|avif))(;base64)?,/i);
+    if(!t){out.push({name:k,bad:1});continue;}
+    try{
+      const body=v.slice(t[0].length),type=t[1].toLowerCase().replace('/jpg','/jpeg');
+      let blob;
+      if(t[2]){const b=atob(body.replace(/\s/g,'')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);blob=new Blob([u],{type});}
+      else blob=new Blob([decodeURIComponent(body)],{type});
+      out.push({name:k,blob});
+    }catch(e){out.push({name:k,bad:1});}
+  }
+  return out;
+}
+// draw the image, fitted and centred, into a small transparent PNG: light to keep, and the same size for every club
+function lgPng(blob){
+  return new Promise(res=>{
+    const url=URL.createObjectURL(blob),im=new Image();
+    let to=0;const done=v=>{clearTimeout(to);URL.revokeObjectURL(url);res(v);};
+    to=setTimeout(()=>done(null),10000);
+    im.onerror=()=>done(null);
+    im.onload=()=>{
+      const w=im.naturalWidth||LG_W,h=im.naturalHeight||LG_H,k=Math.min(LG_W/w,LG_H/h),dw=w*k,dh=h*k;
+      const cv=document.createElement('canvas');cv.width=LG_W;cv.height=LG_H;
+      const g=cv.getContext('2d');g.imageSmoothingQuality='high';
+      try{g.drawImage(im,(LG_W-dw)/2,(LG_H-dh)/2,dw,dh);cv.toBlob(b=>done(b||(blob.size<400000?blob:null)),'image/png');}
+      catch(e){done(blob.size<400000?blob:null);} // a browser that will not export a drawn SVG keeps the small original
+    };
+    im.src=url;
+  });
+}
+function lgMsg(t,cls){const el=$('lgMsg');el.textContent=t||'';el.className='hint'+(cls?' '+cls:'');}
+const lgMB=b=>(b/1048576).toFixed(b<10485760?1:0)+' ميگا';
+const lgN=n=>n===1?'شعار واحد':n===2?'شعارين':n<=10?n+' شعارات':n+' شعار';
+const lgIso=a=>a.slice(0,6).map(x=>'\u2068'+x+'\u2069').join('، ')+(a.length>6?'…':''); // file names keep their own direction
+// a GitHub file page becomes its raw file (the page itself is HTML, and other sites may not read it)
+function lgLink(raw){
+  let u;try{u=new URL(String(raw||'').trim(),location.href);}catch(e){return null;}
+  if(!/^https?:$/.test(u.protocol))return null;
+  const g=u.hostname==='github.com'&&u.pathname.match(/^\/([^/]+)\/([^/]+)\/(?:blob|raw)\/(.+)$/);
+  if(g)u=new URL('https://raw.githubusercontent.com/'+g[1]+'/'+g[2]+'/'+g[3]);
+  return u;
+}
+async function logoFetch(raw){
+  const u=lgLink(raw);
+  if(!u)throw lgErr('الرابط مو صحيح. لازم يبدي بـ https://');
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),90000);
+  try{
+    let r;
+    try{r=await fetch(u.href,{mode:'cors',credentials:'omit',cache:'no-store',signal:ac.signal});}
+    catch(e){
+      if(ac.signal.aborted)throw lgErr('التنزيل طوّل هواية ووكف. تأكد من الإنترنت وجرّب مرة ثانية.');
+      throw lgErr(/(^|\.)(drive|docs)\.google\.com$/.test(u.hostname)?'روابط Google Drive ما تشتغل، لأن المتصفح يمنع اللعبة تنزّل منها. نزّل الملف للجهاز وافتحه من «من الجهاز».':
+        'ما گدرت أنزّل من هذا الرابط: يا ماكو إنترنت، يا الموقع ما يسمح للعبة تنزّل منه. جرّب رابط GitHub، أو نزّل الملف وافتحه من «من الجهاز».');
+    }
+    if(!r.ok)throw lgErr(r.status===404&&u.href===lgDefault()?'ملف الشعارات (logos.zip) مو موجود بعد جنب اللعبة. ارفعه بنفس مكان index.html، أو الصق رابط ملف ثاني.':
+      'الرابط رجّع خطأ '+r.status+(r.status===404?': الملف مو موجود بهذا الرابط.':'.'));
+    const len=+r.headers.get('content-length')||0;
+    if(len>LG_MAX)throw lgErr('الملف كبير هواية ('+lgMB(len)+'). أكبر شي 40 ميگا.');
+    if(!r.body)return await r.arrayBuffer();
+    const rd=r.body.getReader(),parts=[];let got=0;
+    for(;;){
+      const{done,value}=await rd.read();if(done)break;
+      got+=value.byteLength;
+      if(got>LG_MAX){rd.cancel().catch(()=>{});throw lgErr('الملف كبير هواية. أكبر شي 40 ميگا.');}
+      parts.push(value);lgMsg('أنزّل الملف… '+lgMB(got)+(len?' من '+lgMB(len):''));
+    }
+    return await new Blob(parts).arrayBuffer();
+  }finally{clearTimeout(to);}
+}
+async function logoInstall(buf,src){
+  const head=new Uint8Array(buf,0,Math.min(64,buf.byteLength));
+  let list;
+  if(head[0]===0x50&&head[1]===0x4b&&head[2]===3&&head[3]===4)list=await lgUnzip(buf);
+  else if(/^\s*\{/.test(new TextDecoder().decode(head)))list=lgJson(buf);
+  else throw lgErr('هذا مو ملف ZIP ولا JSON. إذا نزّلته من رابط، تأكد الرابط يوصل للملف نفسه مو لصفحة.');
+  const idx=lgIndex(),todo=[],miss=[],bad=[];
+  for(const f of list){
+    if(f.bad){bad.push(f.name);continue;}
+    const id=idx.get(lgKey(lgStem(f.name)));
+    if(!id)miss.push(f.name);
+    else if(!todo.some(t=>t.id===id))todo.push({id,name:f.name,blob:f.blob});
+  }
+  if(!todo.length)throw lgErr(list.length?'ما لگيت ولا صورة باسم نادي. سمّي الصور برمز النادي (مثل liv.png) أو باسمه (مثل ليفربول.png).'+(miss.length?' أسماء الصور اللي بالملف: '+lgIso(miss):''):'ماكو صور بالملف.');
+  const logos={};
+  for(let i=0;i<todo.length;i+=6){
+    lgMsg('أجهّز الشعارات… '+i+' من '+todo.length);
+    await Promise.all(todo.slice(i,i+6).map(async t=>{const b=await lgPng(t.blob);if(b)logos[t.id]=b;else bad.push(t.name);}));
+  }
+  const n=Object.keys(logos).length;
+  if(!n)throw lgErr('ولا صورة انفتحت. تأكد إن الصور PNG أو JPG وسليمة.');
+  const rec={v:1,at:Date.now(),src:String(src||'').slice(0,300),logos};
+  let saved=true;try{await ldb('readwrite',s=>s.put(rec,'pack'));}catch(e){saved=false;}
+  logoApply(logos,rec);logoRefresh();
+  return{n,miss,bad,saved};
+}
+function logoApply(map,rec){
+  for(const id in LOGO.u)URL.revokeObjectURL(LOGO.u[id]);
+  LOGO.u={};LOGO.n=0;
+  for(const id in map||{})if(CMAP[id]&&map[id]instanceof Blob){LOGO.u[id]=URL.createObjectURL(map[id]);LOGO.n++;}
+  LOGO.src=rec&&LOGO.n?rec.src||'':'';LOGO.at=rec&&LOGO.n?rec.at||0:0;
+}
+// redraw what is on screen now; every other screen draws its crests when it opens
+function logoRefresh(){
+  syncClubs();carSumSync();logoHintSync();
+  if($('logos').classList.contains('on'))logoDraw();
+  if($('roster').classList.contains('on'))roDraw();
+}
+function logoHintSync(){$('logoHint').textContent=LOGO.n?'نازلة '+lgN(LOGO.n)+' من ملفك':'';}
+function lgBusyUI(on){for(const k of['lgGet','lgFileB','lgUrl'])$(k).disabled=on;$('lgReset').disabled=on||!LOGO.n;}
+async function logoRun(getBuf,src,keep){
+  if(lgBusy)return;
+  lgBusy=true;lgResetArm=false;lgBusyUI(true);lgMsg('أنزّل الملف…');
+  try{
+    const buf=await getBuf();
+    lgMsg('أفتح الملف…');
+    const r=await logoInstall(buf,src),list=lgIso;
+    let t='تمام! نزلت '+lgN(r.n)+' وصارت باللعبة.';
+    if(r.miss.length)t+=' ما عرفت لمن هذني الصور ('+r.miss.length+'): '+list(r.miss)+'. سمّيها برمز النادي أو باسمه.';
+    if(r.bad.length)t+=' وهذني ما انفتحن ('+r.bad.length+'): '+list(r.bad)+'.';
+    if(!r.saved)t+=' ملاحظة: ما گدرت أحفظها بالجهاز، فتبقى بس لحد ما تسكّر اللعبة.';
+    lgMsg(t,'ok');note('نزلت '+lgN(r.n));
+    if(keep)try{localStorage.setItem('tooba-logo-url',keep);}catch(e){} // only a link that worked is remembered
+  }catch(e){lgMsg(e&&e.lg?e.message:'صار خطأ وما نزلت الشعارات. جرّب مرة ثانية.','bad');}
+  lgBusy=false;lgBusyUI(false);logoDraw();
+}
+function logoDraw(){
+  const n=LOGO.n,src=LOGO.src.length>70?LOGO.src.slice(0,67)+'…':LOGO.src;
+  $('lgSub').textContent=n?'نازلة '+lgN(n)+(src?' من \u2068'+src+'\u2069':''):'هسه اللعبة تستعمل شعاراتها الأصلية. نزّل ملف شعارات حتى تتبدل.';
+  let h='';
+  if(n)for(const L of LEAGUES.concat(LEAGUES2)){
+    const cs=L.clubs.filter(c=>LOGO.u[c.id]);if(!cs.length)continue;
+    h+='<div class="lgL"><b>'+escH(L.n)+'</b><small>'+cs.length+' من '+L.clubs.length+'</small><span class="cr">'+cs.map(c=>crestSVG(c,24)).join('')+'</span></div>';
+  }
+  $('lgPrev').innerHTML=h;
+  const rb=$('lgReset');rb.disabled=lgBusy||!n;rb.classList.toggle('warn',lgResetArm);
+  rb.textContent=lgResetArm?'متأكد؟ الشعارات المنزّلة راح تنمسح. دوس مرة ثانية':'رجّع الشعارات الأصلية';
+  if(!$('lgIds').firstChild)$('lgIds').innerHTML=LEAGUES.concat(LEAGUES2).map(L=>'<h5>'+escH(L.n)+'</h5>'+
+    L.clubs.map(c=>'<span><b>'+escH((CORIG[c.id]||c).n||c.name)+'</b><code>'+c.id+'.png</code></span>').join('')).join('');
+}
+function openLogos(){
+  let v='';try{v=localStorage.getItem('tooba-logo-url')||'';}catch(e){}
+  $('lgUrl').value=v||lgDefault();lgResetArm=false;
+  if(!lgBusy)lgMsg('');
+  logoDraw();lgBusyUI(lgBusy);showScreen('logos');$('logos').scrollTop=0;
+}
+async function logoReset(){
+  if(lgBusy||!LOGO.n)return;
+  if(!lgResetArm){lgResetArm=true;return logoDraw();}
+  lgResetArm=false;
+  try{await ldb('readwrite',s=>s.delete('pack'));}catch(e){}
+  logoApply(null,null);logoRefresh();lgMsg('رجعت الشعارات الأصلية.','ok');
+}
+function logoBoot(){
+  logoHintSync();
+  ldb('readonly',s=>s.get('pack')).then(v=>{
+    if(v&&v.logos&&typeof v.logos==='object'){logoApply(v.logos,v);if(LOGO.n)logoRefresh();}
+  }).catch(()=>{});
+}
 // The menu picks one side at a time: your club, or (in a friendly) the opponent. The league tabs show that league's clubs.
 let mLg='eng',mSide='me';
 const MODES=['friendly','career','league','cup','two'];
@@ -5534,6 +5823,25 @@ $('roster').addEventListener('keydown',e=>{
   if(e.key==='Enter'){e.preventDefault();roRename(id==='renIn'?'save':'club');}
   else if(e.key==='Escape'&&id==='renIn'){e.preventDefault();roRename('cancel');}
 });
+$('logoOpen').addEventListener('click',openLogos);
+$('lgBack').addEventListener('click',()=>showScreen('menu'));
+$('lgReset').addEventListener('click',logoReset);
+$('lgGet').addEventListener('click',()=>{
+  const v=$('lgUrl').value.trim();
+  if(!v){lgMsg('الصق رابط ملف الشعارات بالخانة أول.','bad');$('lgUrl').focus();return;}
+  const u=lgLink(v);logoRun(()=>logoFetch(v),u?u.href:v,v);
+});
+$('lgFileB').addEventListener('click',()=>$('lgFile').click());
+$('lgFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  if(f.size>LG_MAX)return lgMsg('الملف كبير هواية ('+lgMB(f.size)+'). أكبر شي 40 ميگا.','bad');
+  logoRun(()=>f.arrayBuffer(),f.name);
+});
+$('logos').addEventListener('keydown',e=>{
+  if(e.target&&e.target.id!=='lgUrl')return;
+  e.stopPropagation(); // typing a link never reaches the game's keys
+  if(e.key==='Enter'){e.preventDefault();$('lgGet').click();}
+});
 $('caNames').addEventListener('click',()=>{if(CAR)openRoster(CAR.club,'career',true);});
 $('carNew').addEventListener('click',()=>{if(!carNewArm){carNewArm=true;carSumSync();return;}carNewArm=false;carStart(settings.club);openCareer();});
 $('caTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;caTab=b.dataset.v;caOff=null;renderCareer();$('career').scrollTop=0;});
@@ -5615,7 +5923,7 @@ function frame(now){
 }
 function boot(d){
   if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
-  buildMenu();resize();syncSeg();setMuteIcon();initFs();syncGfx();load3D();
+  buildMenu();logoBoot();resize();syncSeg();setMuteIcon();initFs();syncGfx();load3D();
   if(d&&d.demo===false&&Array.isArray(d.score)){
     demoTeams();startMatch();
     Object.assign(S,{score:[d.score[0]|0,d.score[1]|0],time:+d.time||0,dur:+d.dur||180,diff:DIFF[d.diff]?d.diff:'normal'});
