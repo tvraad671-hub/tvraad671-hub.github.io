@@ -489,6 +489,20 @@ details.ssn summary span{display:inline-flex;align-items:center;gap:5px;vertical
 #padBadge.off{border-color:rgba(255,107,107,.65)}
 .padF{outline:3px solid var(--gold)!important;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#padBadge{transition:none}}
+.pc-face{position:relative;display:block;width:92px;height:83px;margin:-6px 0 0}
+.pc-face svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28))}
+#sqCard .pc-face{width:80px;height:72px}
+.roTools{display:flex;justify-content:flex-end;margin:-4px 0 10px}
+.roTools .ghost{width:auto;margin:0;min-height:40px;padding:0 16px;font-size:15px}
+#roEdit[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.renBox{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;align-items:end;margin:0 0 14px;padding:12px;border:1px solid rgba(255,210,63,.45);border-radius:16px;background:rgba(255,210,63,.07)}
+.renBox label{display:grid;gap:4px;font-size:13px;color:#a7b4f0}
+.renBox input{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:rgba(7,10,34,.6);color:#fff;font:700 16px Changa,Tahoma,sans-serif}
+.renBox input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.renBox .rb{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.renBox .rb button{flex:1 1 140px;width:auto;margin:0;min-height:44px;font-size:16px}
+.renBox .rb .big{box-shadow:0 3px 0 var(--kick2)}
+.renBox .hint{grid-column:1/-1;margin:0}
 </style>
 </head>
 <body class="menu">
@@ -608,6 +622,8 @@ details.ssn summary span{display:inline-flex;align-items:center;gap:5px;vertical
 <div id="roster" class="screen">
   <div class="card wide2">
     <div class="seHead"><span id="roCrest"></span><div><h2 id="roTitle"></h2><p id="roSub"></p></div></div>
+    <div class="roTools"><button class="ghost" id="roEdit" aria-pressed="false">✎ تعديل الأسماء</button></div>
+    <div id="roEd" hidden></div>
     <div class="cards" id="roCards"></div>
     <button class="ghost" id="roBack">رجوع</button>
   </div>
@@ -618,6 +634,7 @@ details.ssn summary span{display:inline-flex;align-items:center;gap:5px;vertical
     <div class="cHead"><span id="caCrest"></span><div class="cT"><h2 id="caTitle"></h2><p id="caSub"></p></div><div class="cash"><small>ميزانية الانتقالات</small><b id="caCash"></b></div><div class="cash wg"><small>الرواتب بالسنة</small><b id="caWage"></b></div></div>
     <div class="seg tabs" id="caTabs"><button data-v="home">الرئيسية</button><button data-v="table">الترتيب</button><button data-v="cup">كأس الأبطال</button><button data-v="squad">الفريق</button><button data-v="market">السوق</button><button data-v="stats">الإحصائيات</button><button data-v="hist">الإنجازات</button></div>
     <div id="caBody"></div>
+    <button class="ghost" id="caNames">✎ أسماء لاعبين فريقك</button>
     <button class="ghost" id="caMenu">القائمة الرئيسية</button>
   </div>
 </div>
@@ -1101,6 +1118,113 @@ for(const L of LEAGUES.concat(LEAGUES2)){
 const CMAP={};for(const c of CLUBS)CMAP[c.id]=c;
 // While a coach career is open, ROST holds that career's copies of the clubs (their squads change with transfers).
 let ROST=null;
+// ---------- player faces ----------
+// Each face is an original drawing built from the player's own skin and hair colour, with a hair style, face shape,
+// brows, smile and beard picked from his name, so the same player always looks the same. Not a photo of anyone.
+let faceN=0;
+const FHS=['buzz','short','short','side','side','quiff','curly','afro','long','bun','dreads','bald'];
+function faceSVG(m,k){
+  const r=rng(hsh(m.n+'|face')),id='fc'+(++faceN),sk=m.skin||'#e0ac69',dk=shd(sk,.86),dk2=shd(sk,.7),lip=shd(sk,.58);
+  const hc=m.age>=33&&r()<.35?'#a3a3a3':(m.hair||'#2a1b10'),bc=shd(hc,.8);
+  let hs=FHS[Math.floor(r()*FHS.length)];if(m.age>=31&&r()<.3)hs='bald';
+  const sh=Math.floor(r()*4),rx=[13,14,12.2,13.4][sh],ry=[16,15,16.8,15.8][sh];
+  const L=40-rx,R=40+rx,T=30-ry,C=30+ry;
+  const beard=r()<.45?['stubble','stubble','full','goatee','mous'][Math.floor(r()*5)]:'';
+  const bw=(1.5+r()*1.1).toFixed(2),sm=r()*1.6,ey=30.5+r()*.8,my=ey+10.8,band=hs==='long'&&r()<.4;
+  const shirt=k.shirt||'#888',acc=k.stripe||k.band||k.sleeve||shd(shirt,.65),nc=k.numc||'#fff';
+  const torso='M4 72C6 62 17 56.5 31 55.5L49 55.5C63 56.5 74 62 76 72Z',f=v=>v.toFixed(1);
+  let o='<svg viewBox="0 0 80 72" aria-hidden="true"><defs><clipPath id="'+id+'"><path d="'+torso+'"/></clipPath></defs>';
+  // hair that sits behind the head
+  if(hs==='long')o+='<path d="M'+f(L-1)+' 29Q'+f(L-3)+' 52 '+f(L+5)+' 56L'+f(R-5)+' 56Q'+f(R+3)+' 52 '+f(R+1)+' 29Z" fill="'+hc+'"/>';
+  if(hs==='afro')o+='<ellipse cx="40" cy="'+f(T+8)+'" rx="'+f(rx+6)+'" ry="13" fill="'+hc+'"/>';
+  if(hs==='dreads')for(let i=0;i<7;i++){const x=L+i*rx/3;o+='<path d="M'+f(x)+' '+f(T+6)+'L'+f(x+(i<3?-2:i>3?2:0))+' '+(44+(i*7)%5)+'" stroke="'+hc+'" stroke-width="3.4" stroke-linecap="round"/>';}
+  // the shirt in the club's colours, with the number on the chest
+  o+='<path d="'+torso+'" fill="'+shirt+'"/><g clip-path="url(#'+id+')">';
+  if(k.stripe)for(let x=6;x<76;x+=10)o+='<rect x="'+x+'" y="54" width="5" height="18" fill="'+k.stripe+'"/>';
+  else if(k.band)o+='<rect x="32" y="54" width="16" height="18" fill="'+k.band+'"/>';
+  if(k.sleeve)o+='<circle cx="7" cy="72" r="13" fill="'+k.sleeve+'"/><circle cx="73" cy="72" r="13" fill="'+k.sleeve+'"/>';
+  o+='</g><path d="M34 43L34 56Q40 59.5 46 56L46 43Z" fill="'+dk+'"/>';
+  o+='<path d="M32.5 55.6L40 62.5L47.5 55.6" fill="none" stroke="'+acc+'" stroke-width="2.4" stroke-linejoin="round"/>';
+  o+='<text x="40" y="70.6" text-anchor="middle" font-size="7.5" font-weight="800" fill="'+nc+'" font-family="Changa,Tahoma,sans-serif">'+m.num+'</text>';
+  // ears, head and a little shade on one side
+  o+='<ellipse cx="'+f(L+.4)+'" cy="32" rx="2.7" ry="4.2" fill="'+dk+'"/><ellipse cx="'+f(R-.4)+'" cy="32" rx="2.7" ry="4.2" fill="'+dk+'"/>';
+  o+=sh===3?'<path d="M'+f(L)+' 26Q'+f(L)+' '+f(T)+' 40 '+f(T)+'Q'+f(R)+' '+f(T)+' '+f(R)+' 26L'+f(R)+' 35Q'+f(R)+' '+f(C)+' 40 '+f(C+.6)+'Q'+f(L)+' '+f(C)+' '+f(L)+' 35Z" fill="'+sk+'"/>'
+    :'<ellipse cx="40" cy="30" rx="'+rx+'" ry="'+ry+'" fill="'+sk+'"/>';
+  o+='<path d="M40 '+f(T)+'Q'+f(R+1)+' '+f(T+2)+' '+f(R)+' 30Q'+f(R)+' '+f(C-2)+' 40 '+f(C)+'Z" fill="#000" opacity=".06"/>';
+  // hair on top
+  const cap=(side,front,op)=>'<path d="M'+f(L-.5)+' '+side+'Q'+f(L-1.5)+' '+f(T-1)+' 40 '+f(T-1.8)+'Q'+f(R+1.5)+' '+f(T-1)+' '+f(R+.5)+' '+side+'Q'+f(R-2)+' '+f(T+front+.5)+' 40 '+f(T+front)+'Q'+f(L+2)+' '+f(T+front+.5)+' '+f(L-.5)+' '+side+'Z" fill="'+hc+'"'+(op?' opacity="'+op+'"':'')+'/>';
+  if(hs==='buzz')o+=cap(27,4,.62);
+  else if(hs!=='bald')o+=cap(hs==='long'||hs==='afro'?33:31,hs==='afro'?4.5:5.5);
+  if(hs==='side')o+='<path d="M'+f(L)+' '+f(T+7)+'Q40 '+f(T-2)+' '+f(R)+' '+f(T+4)+'Q42 '+f(T+3)+' '+f(L+3)+' '+f(T+10)+'Z" fill="'+hc+'"/>';
+  if(hs==='quiff')o+='<path d="M'+f(L+3)+' '+f(T+4)+'Q'+f(L+4)+' '+f(T-6)+' 42 '+f(T-6.5)+'Q'+f(R)+' '+f(T-5)+' '+f(R-1)+' '+f(T+3)+'Z" fill="'+hc+'"/>';
+  if(hs==='curly')for(let i=0;i<9;i++){const a=Math.PI*(1.08+i*.105);o+='<circle cx="'+f(40+(rx+.6)*Math.cos(a))+'" cy="'+f(30+(ry+.6)*Math.sin(a))+'" r="3.3" fill="'+hc+'"/>';}
+  if(hs==='bun')o+='<circle cx="40" cy="'+f(T-3)+'" r="4.2" fill="'+hc+'"/>';
+  if(hs==='long')o+='<path d="M40 '+f(T-1.5)+'L40 '+f(T+5)+'" stroke="'+shd(hc,.7)+'" stroke-width=".8"/>';
+  if(hs==='bald')o+='<ellipse cx="35.5" cy="'+f(T+5)+'" rx="4.2" ry="2" fill="#fff" opacity=".18"/>';
+  if(band)o+='<rect x="'+f(L-.5)+'" y="'+f(T+5.2)+'" width="'+f(2*rx+1)+'" height="2.6" rx="1.2" fill="'+acc+'"/>';
+  // brows, eyes, nose
+  o+='<path d="M32 '+f(ey-3.2)+'L37.6 '+f(ey-3.7)+'M42.4 '+f(ey-3.7)+'L48 '+f(ey-3.2)+'" stroke="'+bc+'" stroke-width="'+bw+'" stroke-linecap="round"/>';
+  for(const x of[35,45])o+='<ellipse cx="'+x+'" cy="'+f(ey)+'" rx="2.5" ry="1.6" fill="#fff"/><circle cx="'+(x+.3)+'" cy="'+f(ey)+'" r="1.15" fill="#2a1d14"/>';
+  o+='<path d="M40 '+f(ey+1)+'L38.6 '+f(ey+6.6)+'Q40 '+f(ey+7.8)+' 41.6 '+f(ey+6.6)+'" fill="none" stroke="'+dk2+'" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>';
+  // beard, then the mouth on top of it
+  const jaw='M'+f(L+1)+' 33Q'+f(L+2)+' '+f(C+.5)+' 40 '+f(C+1)+'Q'+f(R-2)+' '+f(C+.5)+' '+f(R-1)+' 33Q'+f(R-4)+' '+f(my)+' 40 '+f(my+.5)+'Q'+f(L+4)+' '+f(my)+' '+f(L+1)+' 33Z';
+  if(beard==='stubble')o+='<path d="'+jaw+'" fill="'+hc+'" opacity=".28"/>';
+  if(beard==='full')o+='<path d="'+jaw+'" fill="'+hc+'" opacity=".92"/><path d="M35.6 '+f(my-1.2)+'Q40 '+f(my-3)+' 44.4 '+f(my-1.2)+'Q40 '+f(my-.6)+' 35.6 '+f(my-1.2)+'Z" fill="'+hc+'"/>';
+  if(beard==='goatee')o+='<path d="M36.5 '+f(my+1.5)+'Q40 '+f(C+1.2)+' 43.5 '+f(my+1.5)+'Q40 '+f(my+3)+' 36.5 '+f(my+1.5)+'Z" fill="'+hc+'" opacity=".9"/>';
+  if(beard==='mous')o+='<path d="M35.8 '+f(my-1.2)+'Q40 '+f(my-3)+' 44.2 '+f(my-1.2)+'Q40 '+f(my-.6)+' 35.8 '+f(my-1.2)+'Z" fill="'+hc+'"/>';
+  o+='<path d="M36.6 '+f(my)+'Q40 '+f(my+1+sm)+' 43.4 '+f(my)+'" fill="none" stroke="'+(beard==='full'?shd(sk,.78):lip)+'" stroke-width="1.4" stroke-linecap="round"/>';
+  return o+'</svg>';
+}
+
+// ---------- your own names for players and clubs ----------
+// Saved on this device only ('tooba-names'). A player keeps his original name inside the game (the career looks
+// players up by it), and only what is shown and spoken changes; clubs are found by id, so their names just change.
+let RN={p:{},c:{}};
+try{const v=JSON.parse(localStorage.getItem('tooba-names')||'null');if(v&&typeof v==='object'){if(v.p&&typeof v.p==='object')RN.p=v.p;if(v.c&&typeof v.c==='object')RN.c=v.c;}}catch(e){}
+const rnSave=()=>{try{localStorage.setItem('tooba-names',JSON.stringify(RN));}catch(e){}};
+const cleanName=(v,max)=>String(v||'').replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,max);
+for(const k in RN.p){const v=cleanName(RN.p[k],30);if(v&&v!==k)RN.p[k]=v;else delete RN.p[k];}
+const dN=n=>RN.p[n]||n;
+const CORIG={};for(const id in CMAP)CORIG[id]={n:CMAP[id].name,s:CMAP[id].short};
+function applyClubNames(){
+  for(const id in CMAP){
+    const o=CORIG[id],r=RN.c[id]||{},c=CMAP[id];
+    c.name=cleanName(r.n,30)||o.n;c.short=cleanName(r.s,14)||o.s;
+    if(ROST&&ROST[id]){ROST[id].name=c.name;ROST[id].short=c.short;}
+  }
+}
+applyClubNames();
+// one pass over the text on screen swaps every renamed player's original name for yours
+let rnRe=null;
+function rnBuild(){
+  const k=Object.keys(RN.p).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  rnRe=null;if(!k.length)return;
+  try{rnRe=new RegExp('(?<![\\p{L}\\p{M}])(?:'+k.join('|')+')(?![\\p{L}\\p{M}])','gu');}catch(e){rnRe=new RegExp(k.join('|'),'g');}
+}
+const rnText=t=>rnRe&&typeof t==='string'?t.replace(rnRe,x=>RN.p[x]||x):t;
+function rnNode(t){if(t.parentElement&&t.parentElement.closest('[data-raw]'))return;const v=t.nodeValue,w=rnText(v);if(w!==v)t.nodeValue=w;}
+function rnFix(n){
+  if(!rnRe||!n)return;
+  if(n.nodeType===3)return rnNode(n);
+  if(n.nodeType!==1)return;
+  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode()))rnNode(t);
+}
+const rnObs=typeof MutationObserver==='function'?new MutationObserver(ms=>{
+  rnObs.disconnect(); // our own changes are not seen again
+  for(const m of ms){if(m.type==='characterData')rnFix(m.target);else for(const n of m.addedNodes)rnFix(n);}
+  rnWatch();
+}):null;
+function rnWatch(){if(rnObs&&rnRe&&document.body)rnObs.observe(document.body,{childList:true,subtree:true,characterData:true});}
+function rnRefresh(){rnBuild();if(rnObs)rnObs.disconnect();rnWatch();if(rnRe)rnFix(document.body);}
+rnRefresh();
+function setPName(orig,v){v=cleanName(v,30);if(!v||v===orig)delete RN.p[orig];else RN.p[orig]=v;rnSave();rnRefresh();}
+function setCName(id,n,sh){
+  n=cleanName(n,30);sh=cleanName(sh,14);const o=CORIG[id];if(!o)return;
+  if(n===o.n)n='';if(sh===o.s)sh='';
+  if(!n&&!sh)delete RN.c[id];else RN.c[id]={n,s:sh};
+  rnSave();applyClubNames();if(typeof syncClubs==='function')syncClubs();
+}
+const escH=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const COL=[{},{}];
 let T=[null,null];
 const ST=t=>STYLES[T[t]?T[t].style:'bal'];
@@ -1219,7 +1343,7 @@ function pickVoice(){
 if(window.speechSynthesis){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice);}catch(e){}}
 // pri: 0 chatter, 1 chances, 2 big moments, 3 goals and the final whistle; a bigger moment cuts in
 function say(text,pri){
-  pri=pri||0;
+  pri=pri||0;text=rnText(text);
   if(demo&&pri<3||settings.comm===false||muted||!COMM.voice||!window.speechSynthesis||!text)return;
   const now=performance.now()/1000;
   if(speechSynthesis.speaking){if(pri<=COMM.pri)return;speechSynthesis.cancel();}
@@ -3703,20 +3827,44 @@ function cardHTML(m,cl,x){
   return'<div class="pcw '+t+'"><div class="pc '+t+'">'+
     (bad?'<b class="pc-bad'+(m.injW>0?' inj':'')+'">'+bad+'</b>':'')+
     '<div class="pc-hd"><span><b class="pc-o">'+m.ovr+'</b><span class="pc-p">'+POSN[m.pos]+'</span></span>'+crestSVG(cl,22)+'</div>'+
-    '<i class="pc-sh" style="background:'+kitCss(k)+';color:'+(k.numc||'#fff')+'">'+m.num+'</i>'+
+    '<i class="pc-face">'+faceSVG(m,m.pos==='gk'&&cl.gk?{shirt:cl.gk,numc:'#0b2414'}:k)+'</i>'+
     '<b class="pc-n">'+m.n+'</b>'+
     '<div class="pc-st'+(m.pos==='gk'?' gk':'')+'">'+st.map(s=>'<span><em>'+s[0]+'</em><b>'+s[1]+'</b></span>').join('')+'</div>'+
     '<div class="pc-ft"><span>'+m.age+' سنة</span><span>'+money(valOf(m))+'</span></div>'+
   '</div>'+(car&&x&&x.info?infoHTML(m,cl,x.info):'')+(x&&x.foot||'')+'</div>';
 }
-let roBack='menu';
-function openRoster(id,back){
-  const cl=clubBy(id);if(!cl)return;roBack=back||'menu';
+let roBack='menu',roId=null,roEditOn=false,roSel=null; // roSel: the squad index of the player being renamed
+function openRoster(id,back,edit){
+  const cl=clubBy(id);if(!cl)return;roBack=back||'menu';roId=id;roEditOn=!!edit;roSel=null;
+  roDraw();showScreen('roster');$('roster').scrollTop=0;
+}
+function roDraw(){
+  const cl=clubBy(roId);if(!cl)return;
   const sq=cl.squad,n=t=>sq.filter(m=>tierOf(m.ovr)===t).length;
   $('roCrest').innerHTML=crestSVG(cl,44);$('roTitle').textContent=cl.name;
   $('roSub').textContent=LGBY[cl.lg].n+' · القوة '+Math.round(rateOf(cl))+' · '+sq.length+' لاعب: '+n('ice')+' ثلجية، '+n('gold')+' ذهبية، '+n('silver')+' فضية';
-  $('roCards').innerHTML=sortSq(sq).map(o=>cardHTML(o.m,cl)).join('');
-  showScreen('roster');$('roster').scrollTop=0;
+  const b=$('roEdit');b.setAttribute('aria-pressed',String(roEditOn));b.textContent=roEditOn?'خلصت التعديل':'✎ تعديل الأسماء';
+  $('roEd').hidden=!roEditOn;$('roEd').innerHTML=roEditOn?roEdHTML(cl):'';
+  $('roCards').innerHTML=sortSq(sq).map(o=>cardHTML(o.m,cl,roEditOn?{foot:'<button class="act sell" data-ren="'+o.i+'">✎ غيّر الاسم</button>'}:null)).join('');
+}
+function roEdHTML(cl){
+  const m=roSel!=null&&cl.squad[roSel];
+  if(m)return'<div class="renBox"><label>اسم اللاعب<input id="renIn" maxlength="30" autocomplete="off" spellcheck="false" value="'+escH(dN(m.n))+'"></label>'+
+    '<p class="hint" data-raw>الاسم الأصلي: '+escH(m.n)+'</p>'+
+    '<div class="rb"><button class="big" data-rn="save">احفظ</button><button class="ghost" data-rn="reset"'+(RN.p[m.n]?'':' disabled')+'>رجّع الأصلي</button><button class="ghost" data-rn="cancel">إلغاء</button></div></div>';
+  const o=CORIG[cl.id]||{n:cl.name,s:cl.short};
+  return'<div class="renBox"><label>اسم الفريق<input id="renCN" maxlength="30" autocomplete="off" spellcheck="false" value="'+escH(cl.name)+'"></label>'+
+    '<label>الاسم المختصر<input id="renCS" maxlength="14" autocomplete="off" spellcheck="false" value="'+escH(cl.short)+'"></label>'+
+    '<div class="rb"><button class="big" data-rn="club">احفظ اسم الفريق</button><button class="ghost" data-rn="clubReset"'+(RN.c[cl.id]?'':' disabled')+'>رجّع الأصلي ('+escH(o.n)+')</button></div>'+
+    '<p class="hint">دوس «غيّر الاسم» تحت أي لاعب حتى تبدّل اسمه. الأسماء تنحفظ بجهازك بس، وتطلع بكل مكان باللعبة وبصوت المعلّق.</p></div>';
+}
+function roRename(a){
+  const cl=clubBy(roId);if(!cl)return;
+  if(a==='save'||a==='reset'){const m=cl.squad[roSel];if(m){const was=dN(m.n);setPName(m.n,a==='reset'?'':$('renIn').value);note(dN(m.n)===was?'ما تغيّر الاسم':'صار اسمه '+dN(m.n));}roSel=null;}
+  else if(a==='cancel')roSel=null;
+  else if(a==='club'){setCName(cl.id,$('renCN').value,$('renCS').value);note('اسم الفريق: '+clubBy(cl.id).name);}
+  else if(a==='clubReset')setCName(cl.id,'','');
+  roDraw();
 }
 
 
@@ -5109,7 +5257,7 @@ function renderSquad(){
     // the drawing spreads the lines out: keeper at the bottom, the outfield lines between the box and halfway
     const b=s?FORMS[tm.form][s-1]:GKB,si=tm.xi[s],m=sq[si],sel=sqSel&&sqSel.w==='xi'&&sqSel.i===s,top=s?72-(b.x-380)/410*62:93,red=live&&tm.sent.includes(s);
     h+='<button class="chip'+(sel?' sel':'')+(red?' sent':'')+'" data-w="xi" data-i="'+s+'"'+(red?' disabled':'')+' style="left:'+clamp(b.y/W*100,9,91).toFixed(1)+'%;top:'+top.toFixed(1)+'%">'+
-      '<i class="shirt" style="'+shirtCss(k,!s)+'">'+m.num+'</i><b>'+lastName(m.n)+'</b><em'+(m.pos!==b.r?' class="off"':'')+'>'+(red?'مطرود':POSL[b.p]+' · <span class="t-'+tierOf(m.ovr)+'">'+m.ovr+'</span>')+'</em>'+energyHTML(tm.en[si])+'</button>';
+      '<i class="shirt" style="'+shirtCss(k,!s)+'">'+m.num+'</i><b>'+lastName(dN(m.n))+'</b><em'+(m.pos!==b.r?' class="off"':'')+'>'+(red?'مطرود':POSL[b.p]+' · <span class="t-'+tierOf(m.ovr)+'">'+m.ovr+'</span>')+'</em>'+energyHTML(tm.en[si])+'</button>';
   }
   $('pitch').innerHTML=h;
   $('bench').innerHTML=tm.bench.map((si,i)=>{
@@ -5374,6 +5522,19 @@ $('vsBar').addEventListener('click',e=>{
   mSide=b.dataset.side;const c=CMAP[mSide==='me'?settings.club:settings.opp];if(c)mLg=c.lg;syncClubs();
 });
 $('roBack').addEventListener('click',()=>{if(roBack==='career')openCareer();else showScreen('menu');});
+$('roEdit').addEventListener('click',()=>{roEditOn=!roEditOn;roSel=null;roDraw();});
+$('roster').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.ren!=null){roSel=+b.dataset.ren;roDraw();const i=$('renIn');if(i){try{i.focus({preventScroll:true});}catch(_){}i.select();}$('roEd').scrollIntoView({block:'nearest'});return;}
+  if(b.dataset.rn)roRename(b.dataset.rn);
+});
+$('roster').addEventListener('keydown',e=>{
+  const id=e.target&&e.target.id;if(id!=='renIn'&&id!=='renCN'&&id!=='renCS')return;
+  e.stopPropagation(); // typing a name never reaches the game's keys
+  if(e.key==='Enter'){e.preventDefault();roRename(id==='renIn'?'save':'club');}
+  else if(e.key==='Escape'&&id==='renIn'){e.preventDefault();roRename('cancel');}
+});
+$('caNames').addEventListener('click',()=>{if(CAR)openRoster(CAR.club,'career',true);});
 $('carNew').addEventListener('click',()=>{if(!carNewArm){carNewArm=true;carSumSync();return;}carNewArm=false;carStart(settings.club);openCareer();});
 $('caTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;caTab=b.dataset.v;caOff=null;renderCareer();$('career').scrollTop=0;});
 $('caBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;caClick(b);});
