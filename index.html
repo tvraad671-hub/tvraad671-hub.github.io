@@ -57,9 +57,9 @@ button:focus-visible{outline:3px solid var(--you);outline-offset:3px}
 #mini{position:fixed;left:50%;bottom:calc(10px + var(--sB));transform:translateX(-50%);border-radius:8px;pointer-events:none;opacity:.9}
 body.menu #hud,body.menu #mini,body:not(.playing) #pauseBtn{display:none}
 
-#toast{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%) scale(.85);opacity:0;transition:opacity .2s,transform .25s;pointer-events:none;font-weight:800;font-size:clamp(24px,4.5vw,36px);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45),0 0 24px rgba(0,0,0,.5);white-space:nowrap}
+#toast{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%) scale(.85);opacity:0;transition:opacity .2s,transform .25s;pointer-events:none;font-weight:800;font-size:clamp(24px,calc(4.5*var(--vw)),36px);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45),0 0 24px rgba(0,0,0,.5);white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#toast.goal{font:400 clamp(72px,17vw,170px)/1 Lalezar,Changa,sans-serif}
+#toast.goal{font:400 clamp(72px,calc(17*var(--vw)),170px)/1 Lalezar,Changa,sans-serif}
 #toast.bk::before{content:"";display:inline-block;width:.62em;height:.86em;margin-inline-end:.35em;vertical-align:-.12em;border-radius:3px;background:#ffd400;box-shadow:0 3px 0 rgba(0,0,0,.35);transform:rotate(-8deg)}
 #toast.bk.red::before{background:#e3262f}
 .rc{display:inline-block;width:8px;height:11px;margin-inline-end:5px;vertical-align:-1px;border-radius:2px;background:#e3262f}
@@ -85,7 +85,7 @@ body.touch.playing #touch{display:block}
 #bSkill{right:calc(196px + var(--sR));bottom:calc(106px + var(--sB))}
 body.def #bLob,body.def #bSkill{opacity:.3;pointer-events:none}
 body.cel.def #bLob,body.cel.def #bSkill{opacity:1;pointer-events:auto}
-#celHint{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(24px + var(--sB));display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:94vw;padding:10px 14px;border-radius:14px;background:var(--glass);font-weight:700;font-size:14px;z-index:6;pointer-events:none}
+#celHint{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(24px + var(--sB));display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(94*var(--vw));padding:10px 14px;border-radius:14px;background:var(--glass);font-weight:700;font-size:14px;z-index:6;pointer-events:none}
 #celHint.on{display:flex}
 #celHint b{color:#ffe14d;font-size:15px}
 #celHint span{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.08)}
@@ -97,9 +97,9 @@ body.touch #mini{left:calc(10px + var(--sL));top:calc(62px + var(--sT));bottom:a
 .screen.on{display:flex}
 #menu{background:linear-gradient(to left,rgba(7,10,34,.9) 0%,rgba(7,10,34,.6) 45%,rgba(7,10,34,.08) 100%)}
 body.menu .ib{background:rgba(14,21,66,.85)}
-.card{margin:auto;width:min(520px,100%);background:linear-gradient(180deg,rgba(32,42,118,.95),rgba(14,21,66,.93) 300px);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3.5vw,32px);box-shadow:0 24px 70px rgba(3,5,24,.6),inset 0 1px 0 rgba(255,255,255,.12)}
-#menu .card{margin-inline:max(0px,4vw) auto}
-h1{display:flex;align-items:center;gap:14px;margin:0;font:400 clamp(72px,13vw,118px)/1 Lalezar,Changa,sans-serif;color:var(--gold);text-shadow:0 4px 0 var(--kick),0 8px 0 #24166b,0 16px 30px rgba(0,0,0,.5)}
+.card{margin:auto;width:min(520px,100%);background:linear-gradient(180deg,rgba(32,42,118,.95),rgba(14,21,66,.93) 300px);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,calc(3.5*var(--vw)),32px);box-shadow:0 24px 70px rgba(3,5,24,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+#menu .card{margin-inline:max(0px,calc(4*var(--vw))) auto}
+h1{display:flex;align-items:center;gap:14px;margin:0;font:400 clamp(72px,calc(13*var(--vw)),118px)/1 Lalezar,Changa,sans-serif;color:var(--gold);text-shadow:0 4px 0 var(--kick),0 8px 0 #24166b,0 16px 30px rgba(0,0,0,.5)}
 h1 svg{width:.6em;height:.6em;flex:none}
 .sub{margin:6px 0 20px;font-size:18px;color:#d6ddff}
 .row{margin:0 0 14px}
@@ -162,13 +162,13 @@ body.two .twoKeys{display:block}
 .twoKeys .c0{color:#ffe14d;font-weight:700}.twoKeys .c1{color:#5ad1ff;font-weight:700}
 body.touch #modeSeg [data-v=two]{display:none}
 #modeSeg button{font-size:15px}
-.res{margin:0;text-align:center;font:400 clamp(64px,14vw,110px)/1.1 Lalezar,Changa,sans-serif}
+.res{margin:0;text-align:center;font:400 clamp(64px,calc(14*var(--vw)),110px)/1.1 Lalezar,Changa,sans-serif}
 .final{display:flex;justify-content:center;align-items:center;gap:16px;margin:10px 0 22px;font-size:18px;font-weight:700}
 .final b{font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
 .final .dash{opacity:.5}
 .final span[id]{display:inline-flex;align-items:center;gap:8px}
-@media (max-width:560px){#hud{left:auto;right:calc(10px + var(--sR));transform:none}#hud .t span{display:none}#hud .t{padding:6px 8px}}
-@media (max-width:760px){#menu{background:rgba(7,10,34,.66)}#menu .card{margin-inline:auto}}
+@media (max-width:560px){:where(html:not(.rot)) #hud{left:auto;right:calc(10px + var(--sR));transform:none}:where(html:not(.rot)) #hud .t span{display:none}:where(html:not(.rot)) #hud .t{padding:6px 8px}}@media (max-height:560px){:where(html.rot) #hud{left:auto;right:calc(10px + var(--sR));transform:none}:where(html.rot) #hud .t span{display:none}:where(html.rot) #hud .t{padding:6px 8px}}
+@media (max-width:760px){:where(html:not(.rot)) #menu{background:rgba(7,10,34,.66)}:where(html:not(.rot)) #menu .card{margin-inline:auto}}@media (max-height:760px){:where(html.rot) #menu{background:rgba(7,10,34,.66)}:where(html.rot) #menu .card{margin-inline:auto}}
 #rotMsg{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:rgba(7,10,34,.95);text-align:center;font-size:22px;font-weight:700}
 #rotMsg svg{width:96px;height:96px}
 body.touch.portrait.playing #rotMsg{display:flex}
@@ -188,7 +188,7 @@ body.touch.portrait.playing #rotMsg{display:flex}
 body.touch #replay .tc{display:inline}
 body.touch #replay{left:50%;transform:translateX(-50%);top:calc(58px + var(--sT))}
 @keyframes blink{50%{opacity:0}}
-#note{position:fixed;left:50%;bottom:calc(118px + var(--sB));transform:translate(-50%,8px);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:92vw;padding:8px 16px;border-radius:12px;background:var(--glass);font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#note{position:fixed;left:50%;bottom:calc(118px + var(--sB));transform:translate(-50%,8px);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(92*var(--vw));padding:8px 16px;border-radius:12px;background:var(--glass);font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #note.on{opacity:1;transform:translate(-50%,0)}
 body.touch #note{bottom:auto;top:calc(62px + var(--sT))}
 .clubs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -203,7 +203,7 @@ svg.crest{display:block;flex:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45)
 .sqHead h2{margin:0;font-size:26px;line-height:1.2;text-align:start}
 .sqHead p{margin:0;font-size:14px;color:#a7b4f0}
 .sqBody{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
-.pitch{position:relative;height:min(70vh,500px);aspect-ratio:1;max-width:100%;border-radius:12px;border:2px solid rgba(255,255,255,.45);background:repeating-linear-gradient(180deg,#2c8a45 0 10%,#277d3e 10% 20%);overflow:hidden}
+.pitch{position:relative;height:min(calc(70*var(--vh)),500px);aspect-ratio:1;max-width:100%;border-radius:12px;border:2px solid rgba(255,255,255,.45);background:repeating-linear-gradient(180deg,#2c8a45 0 10%,#277d3e 10% 20%);overflow:hidden}
 .ln{position:absolute;border:2px solid rgba(255,255,255,.4);pointer-events:none}
 .ln.half{left:0;right:0;top:2%;border-width:2px 0 0}
 .ln.cc{left:50%;top:2%;width:28%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
@@ -246,14 +246,14 @@ svg.crest{display:block;flex:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45)
 .mrt p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mrt em{flex:none;min-width:34px;padding:1px 4px;border-radius:6px;font-style:normal;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
 .mrt .rg{background:#1f9d55}.mrt .ry{background:#9a7a10}.mrt .rr{background:#a83232}
-@media (max-width:700px){.sqBody{grid-template-columns:1fr}.pitch{margin:0 auto}}
-@media (max-height:520px){.pitch{height:72vh}.chip{min-width:44px;padding:1px 2px;gap:0}.chip em{display:none}.shirt{width:20px;height:20px;font-size:10px}.chip b{font-size:10px}.chip .en{width:30px;height:3px}.row{margin-bottom:8px}.seg button{min-height:38px;font-size:14px}}
+@media (max-width:700px){:where(html:not(.rot)) .sqBody{grid-template-columns:1fr}:where(html:not(.rot)) .pitch{margin:0 auto}}@media (max-height:700px){:where(html.rot) .sqBody{grid-template-columns:1fr}:where(html.rot) .pitch{margin:0 auto}}
+@media (max-height:520px){:where(html:not(.rot)) .pitch{height:calc(72*var(--vh))}:where(html:not(.rot)) .chip{min-width:44px;padding:1px 2px;gap:0}:where(html:not(.rot)) .chip em{display:none}:where(html:not(.rot)) .shirt{width:20px;height:20px;font-size:10px}:where(html:not(.rot)) .chip b{font-size:10px}:where(html:not(.rot)) .chip .en{width:30px;height:3px}:where(html:not(.rot)) .row{margin-bottom:8px}:where(html:not(.rot)) .seg button{min-height:38px;font-size:14px}}@media (max-width:520px){:where(html.rot) .pitch{height:calc(72*var(--vh))}:where(html.rot) .chip{min-width:44px;padding:1px 2px;gap:0}:where(html.rot) .chip em{display:none}:where(html.rot) .shirt{width:20px;height:20px;font-size:10px}:where(html.rot) .chip b{font-size:10px}:where(html.rot) .chip .en{width:30px;height:3px}:where(html.rot) .row{margin-bottom:8px}:where(html.rot) .seg button{min-height:38px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){#toast,#note{transition:none}}
 /* ---------- wide main menu ---------- */
 #menu{background:linear-gradient(180deg,rgba(7,10,34,.5),rgba(7,10,34,.82))}
-#menu .card.home{width:min(1140px,100%);margin-inline:auto;padding:clamp(16px,2.4vw,28px)}
+#menu .card.home{width:min(1140px,100%);margin-inline:auto;padding:clamp(16px,calc(2.4*var(--vw)),28px)}
 .mTop{display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;margin-bottom:14px}
-#menu h1{font-size:clamp(50px,6.4vw,82px);text-shadow:0 3px 0 var(--kick),0 6px 0 #24166b,0 12px 24px rgba(0,0,0,.5)}
+#menu h1{font-size:clamp(50px,calc(6.4*var(--vw)),82px);text-shadow:0 3px 0 var(--kick),0 6px 0 #24166b,0 12px 24px rgba(0,0,0,.5)}
 .home .sub{flex:1 1 300px;margin:0;font-size:16px;line-height:1.6}
 .modes{display:flex;gap:8px;margin:0 0 16px}
 .modes button{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:62px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(167,180,240,.08);text-align:start;line-height:1.3}
@@ -304,9 +304,9 @@ details.help summary::before{content:"";width:0;height:0;border:6px solid transp
 details.help[open] summary::before{transform:rotate(-90deg)}
 details.help .keys{margin-top:6px;padding-top:0;border-top:0}
 details.help .tch{margin-top:6px;padding-top:0;border-top:0}
-@media (max-width:980px){.modes small{display:none}.modes button{min-height:48px;align-items:center}}
-@media (max-width:700px){.mGrid{grid-template-columns:1fr}.modes{flex-wrap:wrap}.modes button{flex:1 1 30%}.vs{grid-template-columns:1fr}.vs .x{display:none}}
-@media (max-height:520px){#menu h1{font-size:38px}.mTop{margin-bottom:6px}.home .sub{font-size:13px}.modes{margin-bottom:8px}.modes button{min-height:42px}.club{min-height:60px}.mSet{padding:10px}.mSet .row{grid-template-columns:58px minmax(0,1fr);margin-bottom:6px}.mSet .row>span{font-size:13px}.mSet .seg button{min-height:34px;font-size:13px;white-space:nowrap}.mGrid{gap:12px}}
+@media (max-width:980px){:where(html:not(.rot)) .modes small{display:none}:where(html:not(.rot)) .modes button{min-height:48px;align-items:center}}@media (max-height:980px){:where(html.rot) .modes small{display:none}:where(html.rot) .modes button{min-height:48px;align-items:center}}
+@media (max-width:700px){:where(html:not(.rot)) .mGrid{grid-template-columns:1fr}:where(html:not(.rot)) .modes{flex-wrap:wrap}:where(html:not(.rot)) .modes button{flex:1 1 30%}:where(html:not(.rot)) .vs{grid-template-columns:1fr}:where(html:not(.rot)) .vs .x{display:none}}@media (max-height:700px){:where(html.rot) .mGrid{grid-template-columns:1fr}:where(html.rot) .modes{flex-wrap:wrap}:where(html.rot) .modes button{flex:1 1 30%}:where(html.rot) .vs{grid-template-columns:1fr}:where(html.rot) .vs .x{display:none}}
+@media (max-height:520px){:where(html:not(.rot)) #menu h1{font-size:38px}:where(html:not(.rot)) .mTop{margin-bottom:6px}:where(html:not(.rot)) .home .sub{font-size:13px}:where(html:not(.rot)) .modes{margin-bottom:8px}:where(html:not(.rot)) .modes button{min-height:42px}:where(html:not(.rot)) .club{min-height:60px}:where(html:not(.rot)) .mSet{padding:10px}:where(html:not(.rot)) .mSet .row{grid-template-columns:58px minmax(0,1fr);margin-bottom:6px}:where(html:not(.rot)) .mSet .row>span{font-size:13px}:where(html:not(.rot)) .mSet .seg button{min-height:34px;font-size:13px;white-space:nowrap}:where(html:not(.rot)) .mGrid{gap:12px}}@media (max-width:520px){:where(html.rot) #menu h1{font-size:38px}:where(html.rot) .mTop{margin-bottom:6px}:where(html.rot) .home .sub{font-size:13px}:where(html.rot) .modes{margin-bottom:8px}:where(html.rot) .modes button{min-height:42px}:where(html.rot) .club{min-height:60px}:where(html.rot) .mSet{padding:10px}:where(html.rot) .mSet .row{grid-template-columns:58px minmax(0,1fr);margin-bottom:6px}:where(html.rot) .mSet .row>span{font-size:13px}:where(html.rot) .mSet .seg button{min-height:34px;font-size:13px;white-space:nowrap}:where(html.rot) .mGrid{gap:12px}}
 
 /* ---------- player cards: silver under 80, gold 80 to 89, icy with a shine from 90 ---------- */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
@@ -383,8 +383,8 @@ details.help .tch{margin-top:6px;padding-top:0;border-top:0}
 .troph b{font:400 34px/1 Lalezar,Changa,sans-serif}
 .troph span{font-size:13px;color:#a7b4f0}
 #roster .cards,#roster .seHead{margin-bottom:14px}
-@media (max-width:760px){.cGrid,.filt{grid-template-columns:1fr}.cHead{flex-wrap:wrap}.cash{margin-inline-start:0}.cards{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}}
-@media (max-height:520px){.cHead{margin-bottom:6px}.cHead h2{font-size:22px}.cash{padding:4px 12px}.cash b{font-size:16px}.tabs{margin-bottom:8px}.tabs button{min-height:36px;font-size:14px}.filt .seg.wrap button,.filt .lgTabs button{min-height:34px}}
+@media (max-width:760px){:where(html:not(.rot)) .cGrid,:where(html:not(.rot)) .filt{grid-template-columns:1fr}:where(html:not(.rot)) .cHead{flex-wrap:wrap}:where(html:not(.rot)) .cash{margin-inline-start:0}:where(html:not(.rot)) .cards{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}}@media (max-height:760px){:where(html.rot) .cGrid,:where(html.rot) .filt{grid-template-columns:1fr}:where(html.rot) .cHead{flex-wrap:wrap}:where(html.rot) .cash{margin-inline-start:0}:where(html.rot) .cards{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}}
+@media (max-height:520px){:where(html:not(.rot)) .cHead{margin-bottom:6px}:where(html:not(.rot)) .cHead h2{font-size:22px}:where(html:not(.rot)) .cash{padding:4px 12px}:where(html:not(.rot)) .cash b{font-size:16px}:where(html:not(.rot)) .tabs{margin-bottom:8px}:where(html:not(.rot)) .tabs button{min-height:36px;font-size:14px}:where(html:not(.rot)) .filt .seg.wrap button,:where(html:not(.rot)) .filt .lgTabs button{min-height:34px}}@media (max-width:520px){:where(html.rot) .cHead{margin-bottom:6px}:where(html.rot) .cHead h2{font-size:22px}:where(html.rot) .cash{padding:4px 12px}:where(html.rot) .cash b{font-size:16px}:where(html.rot) .tabs{margin-bottom:8px}:where(html.rot) .tabs button{min-height:36px;font-size:14px}:where(html.rot) .filt .seg.wrap button,:where(html.rot) .filt .lgTabs button{min-height:34px}}
 
 /* ---------- career: contracts, fitness, board, awards ---------- */
 .tierSeg{margin-bottom:6px;padding:3px}
@@ -484,7 +484,7 @@ details.ssn summary span{display:inline-flex;align-items:center;gap:5px;vertical
 .tbl tr.zp td:first-child{box-shadow:inset -4px 0 0 #ffd23f}
 .tbl tr.zr td:first-child{box-shadow:inset -4px 0 0 #ff5f6d}
 .brow:disabled .bn em{color:#ff8a8a}
-@media (max-width:760px){.cGrid.three{grid-template-columns:1fr}.troph.four{grid-template-columns:repeat(2,minmax(0,1fr))}.cHead .cash{flex:1 1 40%}}
+@media (max-width:760px){:where(html:not(.rot)) .cGrid.three{grid-template-columns:1fr}:where(html:not(.rot)) .troph.four{grid-template-columns:repeat(2,minmax(0,1fr))}:where(html:not(.rot)) .cHead .cash{flex:1 1 40%}}@media (max-height:760px){:where(html.rot) .cGrid.three{grid-template-columns:1fr}:where(html.rot) .troph.four{grid-template-columns:repeat(2,minmax(0,1fr))}:where(html.rot) .cHead .cash{flex:1 1 40%}}
 @media (prefers-reduced-motion:reduce){.tgl i,.tgl i::after{transition:none}}
 #padBadge{position:fixed;top:calc(12px + var(--sT));right:calc(12px + var(--sR));z-index:40;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--glass);border:1px solid rgba(91,227,176,.55);font-weight:700;font-size:13px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
 #padBadge.on{opacity:1;transform:none}
@@ -524,6 +524,14 @@ details.ssn summary span{display:inline-flex;align-items:center;gap:5px;vertical
 .lgIds h5{grid-column:1/-1;margin:8px 0 2px;font-size:14px;color:var(--gold)}
 .lgIds span{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid var(--line)}
 .lgIds code{direction:ltr;unicode-bidi:isolate}
+
+/* A phone held sideways with its rotation locked still reports a tall window: resize() then sets html.rot and the
+   page turns itself a quarter turn, so the game is always shown sideways. Viewport units, safe areas and the media
+   queries above follow the turn; scrolling is done by hand in JS (the browser would pan along the wrong axis). */
+:root{--vw:1vw;--vh:1vh}
+html.rot{--vw:1vh;--vh:1vw;--sT:env(safe-area-inset-right,0px);--sR:env(safe-area-inset-bottom,0px);--sB:env(safe-area-inset-left,0px);--sL:env(safe-area-inset-top,0px)}
+html.rot body{position:fixed;top:0;left:0;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+html.rot .screen,html.rot .tw{touch-action:none}
 </style>
 </head>
 <body class="menu">
@@ -2610,7 +2618,7 @@ function update(dt,first){
 // ---------- 3D drawing ----------
 // Broadcast camera on the near touchline, raised and tilted down at the pitch.
 // World: x along the pitch (0..L), y across it (0 = far touchline, W = near), z up.
-let vw=0,vh=0,dpr=1,vig=null;
+let vw=0,vh=0,dpr=1,vig=null,ROT=false;
 const CDY=600,CDZ=430,CN=Math.hypot(CDY,CDZ);
 const CAM={tx:L/2,ty:W/2,x:L/2,y:W/2+CDY,z:CDZ,F:1000,SX:0,SY:0,fy:-CDY/CN,fz:-CDZ/CN,uy:-CDZ/CN,uz:CDY/CN};
 const OUT='#0c1410';
@@ -2748,19 +2756,30 @@ function drawFlashes(){
     ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,1.5*k,0,TAU);ctx.fill();
   }
 }
+// A phone held sideways with its rotation locked still reports a tall window: then the page turns itself a quarter
+// turn (html.rot) and the game works with the turned size, so it is always shown sideways.
 function resize(){
   dpr=Math.min(2,window.devicePixelRatio||1);
-  vw=window.innerWidth;vh=window.innerHeight;
+  ROT=document.body.classList.contains('touch')&&innerHeight>innerWidth;
+  document.documentElement.classList.toggle('rot',ROT);
+  vw=ROT?innerHeight:innerWidth;vh=ROT?innerWidth:innerHeight;
+  document.body.style.width=ROT?vw+'px':'';document.body.style.height=ROT?vh+'px':'';
   cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);
   document.body.classList.toggle('portrait',vh>vw);
   const mw=document.body.classList.contains('touch')?120:170,mh=Math.round(mw*W/L);
   mini.style.width=mw+'px';mini.style.height=mh+'px';mini.width=Math.round(mw*dpr);mini.height=Math.round(mh*dpr);
   vig=null;const dens=document.body.classList.contains('touch')||Math.min(vw,vh)<500?1.35:1;if(CROWD.dens!==dens)buildCrowd(dens);
 }
+// a touch point and a box in the page's own (possibly turned) coordinates
+const lpt=e=>ROT?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
+function bcr(el){
+  const r=el.getBoundingClientRect();if(!ROT)return r;
+  const W=innerWidth;return{left:r.top,right:r.bottom,top:W-r.right,bottom:W-r.left,width:r.height,height:r.width};
+}
 // on wide screens the menu card covers the right side, so the demo match is centred in the space left of it
 function viewW(){
   if(!demo||vw<=760||!$('menu').classList.contains('on'))return vw;
-  const r=$('menu').querySelector('.card').getBoundingClientRect();
+  const r=bcr($('menu').querySelector('.card'));
   return r.left>200?r.left:vw;
 }
 function updCam(dt){
@@ -5898,7 +5917,7 @@ function padFocus(e){
   e.classList.add('padF');
   try{e.focus({preventScroll:true});}catch(_){}
   if(e.scrollIntoView)e.scrollIntoView({block:'nearest',inline:'nearest'});
-  const r=e.getBoundingClientRect();PAD.at={x:r.left+r.width/2,y:r.top+r.height/2,k:padKey(e),scr:e.closest('.screen')};
+  const r=bcr(e);PAD.at={x:r.left+r.width/2,y:r.top+r.height/2,k:padKey(e),scr:e.closest('.screen')};
 }
 const padKey=e=>(e.id||'')+'|'+(e.dataset.v||e.dataset.i||e.dataset.side||e.dataset.act||e.dataset.lg||e.textContent.trim().slice(0,20))+'|'+(e.parentElement&&e.parentElement.id||'');
 // the picked button on this screen, or null when nothing was picked here (a ring left on another screen doesn't count)
@@ -5908,7 +5927,7 @@ function padCur(scr){
   if(a&&a.classList.contains('padF')&&els.includes(a))return a;
   // the screen was redrawn under the ring: find the same button again, or the one now closest to where it was
   let best=els.find(e=>padKey(e)===PAD.at.k)||null;
-  if(!best){let bd=1e9;for(const e of els){const r=e.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-PAD.at.x,r.top+r.height/2-PAD.at.y);if(d<bd){bd=d;best=e;}}}
+  if(!best){let bd=1e9;for(const e of els){const r=bcr(e),d=Math.hypot(r.left+r.width/2-PAD.at.x,r.top+r.height/2-PAD.at.y);if(d<bd){bd=d;best=e;}}}
   return best;
 }
 function padNav(dir){
@@ -5916,11 +5935,11 @@ function padNav(dir){
   const els=padEls(scr);if(!els.length)return;
   const cur=padCur(scr);
   if(!cur){const d=scr.querySelector('#startBtn,#goBtn,#againBtn,#resumeBtn,.big');return padFocus(d&&els.includes(d)?d:els[0]);}
-  const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,[dx,dy]={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]}[dir];
+  const r=bcr(cur),cx=r.left+r.width/2,cy=r.top+r.height/2,[dx,dy]={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]}[dir];
   let best=null,bs=1e9;
   for(const e of els){
     if(e===cur)continue;
-    const q=e.getBoundingClientRect(),vx=q.left+q.width/2-cx,vy=q.top+q.height/2-cy,along=vx*dx+vy*dy;
+    const q=bcr(e),vx=q.left+q.width/2-cx,vy=q.top+q.height/2-cy,along=vx*dx+vy*dy;
     if(along<=4)continue;
     const sc=along+Math.abs(vx*dy-vy*dx)*2.2;
     if(sc<bs){bs=sc;best=e;}
@@ -5995,18 +6014,47 @@ function markTouch(e){if(e.pointerType==='touch'&&!document.body.classList.conta
 addEventListener('pointerdown',markTouch,true);
 zone.addEventListener('pointerdown',e=>{
   e.preventDefault();if(tj.on)return;
-  Object.assign(tj,{on:true,id:e.pointerId,ox:e.clientX,oy:e.clientY,dx:0,dy:0});
+  const[px,py]=lpt(e);
+  Object.assign(tj,{on:true,id:e.pointerId,ox:px,oy:py,dx:0,dy:0});
   try{zone.setPointerCapture(e.pointerId);}catch(_){}
-  joy.style.left=e.clientX+'px';joy.style.top=e.clientY+'px';joy.classList.add('act');knob.style.transform='';initAudio();
+  joy.style.left=px+'px';joy.style.top=py+'px';joy.classList.add('act');knob.style.transform='';initAudio();
 });
 zone.addEventListener('pointermove',e=>{
   if(!tj.on||e.pointerId!==tj.id)return;
-  let dx=e.clientX-tj.ox,dy=e.clientY-tj.oy;const d=Math.hypot(dx,dy),R=50;
+  const[px,py]=lpt(e);let dx=px-tj.ox,dy=py-tj.oy;const d=Math.hypot(dx,dy),R=50;
   if(d>R){dx*=R/d;dy*=R/d;}
   tj.dx=d<6?0:dx/R;tj.dy=d<6?0:dy/R;knob.style.transform='translate('+dx+'px,'+dy+'px)';
 });
 const jEnd=e=>{if(e.pointerId!==tj.id)return;Object.assign(tj,{on:false,id:null,dx:0,dy:0});knob.style.transform='';joy.classList.remove('act');joy.style.left='';joy.style.top='';};
 zone.addEventListener('pointerup',jEnd);zone.addEventListener('pointercancel',jEnd);
+// With the page turned (html.rot) the browser would pan along the screen's axes, not the page's, so a finger drag on a
+// scrolling box scrolls it by hand (with a short glide after letting go), and the tap that ends a drag is dropped.
+let RS=null,rsGen=0;
+const canScroll=el=>{const c=getComputedStyle(el);return(/auto|scroll/.test(c.overflowY)&&el.scrollHeight>el.clientHeight+1)||(/auto|scroll/.test(c.overflowX)&&el.scrollWidth>el.clientWidth+1);};
+addEventListener('pointerdown',e=>{
+  if(!ROT||e.pointerType==='mouse')return;
+  let el=e.target instanceof Element?e.target:null;
+  while(el&&el!==document.body&&!canScroll(el))el=el.parentElement;
+  if(!el||el===document.body)return;
+  rsGen++;const[x,y]=lpt(e);RS={el,id:e.pointerId,x,y,t0:el.scrollTop,l0:el.scrollLeft,moved:false,vx:0,vy:0,lx:x,ly:y,lt:performance.now()};
+},true);
+addEventListener('pointermove',e=>{
+  if(!RS||e.pointerId!==RS.id)return;
+  const[x,y]=lpt(e),now=performance.now();
+  if(!RS.moved&&Math.hypot(x-RS.x,y-RS.y)>8)RS.moved=true;
+  if(!RS.moved)return;
+  RS.el.scrollTop=RS.t0-(y-RS.y);RS.el.scrollLeft=RS.l0-(x-RS.x);
+  const dt=Math.max(8,now-RS.lt),cap=v=>Math.max(-3,Math.min(3,v));RS.vx=cap((x-RS.lx)/dt);RS.vy=cap((y-RS.ly)/dt);RS.lx=x;RS.ly=y;RS.lt=now;
+},true);
+const rsEnd=e=>{
+  if(!RS||e.pointerId!==RS.id)return;
+  const r=RS;RS=null;if(!r.moved)return;
+  const kill=ev=>{ev.stopPropagation();ev.preventDefault();};
+  addEventListener('click',kill,{capture:true,once:true});setTimeout(()=>removeEventListener('click',kill,true),400);
+  let vx=r.vx*16,vy=r.vy*16;const g=rsGen;
+  (function glide(){if(g!==rsGen||(Math.abs(vx)<.4&&Math.abs(vy)<.4))return;r.el.scrollTop-=vy;r.el.scrollLeft-=vx;vx*=.94;vy*=.94;requestAnimationFrame(glide);})();
+};
+addEventListener('pointerup',rsEnd,true);addEventListener('pointercancel',rsEnd,true);
 for(const[id,key]of[['bPass','pass'],['bShoot','shoot'],['bRun','run'],['bThru','thru'],['bLob','lob'],['bSkill','skill']]){
   const el=$(id);
   el.addEventListener('pointerdown',e=>{e.preventDefault();tb[key]=true;if(key!=='run')tb[key+'Tap']=true;el.classList.add('on');try{el.setPointerCapture(e.pointerId);}catch(_){}initAudio();});
