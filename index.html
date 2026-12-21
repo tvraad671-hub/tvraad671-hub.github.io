@@ -159,7 +159,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeri
 body.season #oppRow{display:none}
 .twoKeys{display:none;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.05);font-size:14px;line-height:1.9;color:#d6ddff}
 body.two .twoKeys{display:block}
-.twoKeys .c0{color:#ffe14d;font-weight:700}.twoKeys .c1{color:#5ad1ff;font-weight:700}
+.twoKeys .c0,.keys2 .c0{color:#ffe14d;font-weight:700;background:none}.twoKeys .c1,.keys2 .c1{color:#5ad1ff;font-weight:700;background:none}
 body.touch #modeSeg [data-v=two]{display:none}
 #modeSeg button{font-size:15px}
 .res{margin:0;text-align:center;font:400 clamp(64px,calc(14*var(--vw)),110px)/1.1 Lalezar,Changa,sans-serif}
@@ -249,19 +249,61 @@ svg.crest{display:block;flex:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45)
 @media (max-width:700px){:where(html:not(.rot)) .sqBody{grid-template-columns:1fr}:where(html:not(.rot)) .pitch{margin:0 auto}}@media (max-height:700px){:where(html.rot) .sqBody{grid-template-columns:1fr}:where(html.rot) .pitch{margin:0 auto}}
 @media (max-height:520px){:where(html:not(.rot)) .pitch{height:calc(72*var(--vh))}:where(html:not(.rot)) .chip{min-width:44px;padding:1px 2px;gap:0}:where(html:not(.rot)) .chip em{display:none}:where(html:not(.rot)) .shirt{width:20px;height:20px;font-size:10px}:where(html:not(.rot)) .chip b{font-size:10px}:where(html:not(.rot)) .chip .en{width:30px;height:3px}:where(html:not(.rot)) .row{margin-bottom:8px}:where(html:not(.rot)) .seg button{min-height:38px;font-size:14px}}@media (max-width:520px){:where(html.rot) .pitch{height:calc(72*var(--vh))}:where(html.rot) .chip{min-width:44px;padding:1px 2px;gap:0}:where(html.rot) .chip em{display:none}:where(html.rot) .shirt{width:20px;height:20px;font-size:10px}:where(html.rot) .chip b{font-size:10px}:where(html.rot) .chip .en{width:30px;height:3px}:where(html.rot) .row{margin-bottom:8px}:where(html.rot) .seg button{min-height:38px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){#toast,#note{transition:none}}
-/* ---------- wide main menu ---------- */
-#menu{background:linear-gradient(180deg,rgba(7,10,34,.5),rgba(7,10,34,.82))}
-#menu .card.home{width:min(1140px,100%);margin-inline:auto;padding:clamp(16px,calc(2.4*var(--vw)),28px)}
-.mTop{display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;margin-bottom:14px}
-#menu h1{font-size:clamp(50px,calc(6.4*var(--vw)),82px);text-shadow:0 3px 0 var(--kick),0 6px 0 #24166b,0 12px 24px rgba(0,0,0,.5)}
-.home .sub{flex:1 1 300px;margin:0;font-size:16px;line-height:1.6}
-.modes{display:flex;gap:8px;margin:0 0 16px}
-.modes button{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:62px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(167,180,240,.08);text-align:start;line-height:1.3}
-.modes b{font-size:18px}
-.modes small{font-size:12.5px;font-weight:600;color:#a7b4f0}
-.modes button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--night);box-shadow:0 3px 0 var(--gold2)}
-.modes button[aria-pressed=true] small{color:#5a4708}
-@media (hover:hover){.modes button:not([aria-pressed=true]):hover,.lgTabs button:not([aria-pressed=true]):hover{background:rgba(167,180,240,.16)}}
+/* ---------- main menu: the background match plays live behind a column of modes; picking the teams,
+   the settings and the controls each open as their own view over it ---------- */
+#menu{background:linear-gradient(180deg,rgba(7,10,34,.55),rgba(7,10,34,.85))}
+#menu[data-v=home]{overflow:hidden;background:linear-gradient(to left,rgba(7,10,34,.94) 0,rgba(7,10,34,.82) calc(30*var(--vw)),rgba(7,10,34,.3) calc(50*var(--vw)),rgba(7,10,34,0) calc(68*var(--vw))),linear-gradient(0deg,rgba(7,10,34,.6),rgba(7,10,34,0) 28%)}
+#menu>.mHome,#menu>.card,#menu>.hLive{display:none}
+#menu[data-v=home]>.mHome,#menu[data-v=home]>.hLive{display:flex}
+#menu[data-v=setup]>.mSetup,#menu[data-v=prefs]>.mPrefs,#menu[data-v=help]>.mHelp{display:block}
+#menu>.card{margin-inline:auto}
+#menu>.mSetup{width:min(1140px,100%);padding:clamp(16px,calc(2.4*var(--vw)),28px)}
+#menu>.mPrefs{width:min(560px,100%)}
+#menu>.mHelp{width:min(780px,100%)}
+.mHome{flex-direction:column;justify-content:center;gap:clamp(8px,calc(1.5*var(--vh)),16px);width:min(460px,calc(38*var(--vw)));min-width:280px;margin-inline-start:clamp(0px,calc(3*var(--vw)),44px)}
+.mHome h1{font-size:clamp(46px,calc(6.2*var(--vw)),84px);text-shadow:0 3px 0 var(--kick),0 6px 0 #24166b,0 12px 24px rgba(0,0,0,.5)}
+.mHome .sub{margin:-6px 0 4px;font-size:15px;color:#c9d1ff}
+.mHome .modes{display:flex;flex-direction:column;gap:clamp(5px,calc(.9*var(--vh)),9px);margin:0}
+/* each mode is a ticket with two corners cut, like the player cards */
+.mHome .modes button{position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;justify-items:start;min-height:clamp(46px,calc(8.4*var(--vh)),76px);padding:6px 20px;border:0;border-radius:0;background:none;color:var(--ink);text-align:start;line-height:1.2;transition:transform .18s ease}
+.mHome .modes button::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(26,36,108,.94),rgba(18,26,84,.88));box-shadow:inset 0 0 0 1px rgba(167,180,240,.22);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.mHome .modes svg{grid-row:1/3;width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mHome .modes b{font:400 clamp(22px,calc(2.3*var(--vw)),30px)/1.05 Lalezar,Changa,sans-serif}
+.mHome .modes small{font-size:13px;font-weight:600;color:#a7b4f0}
+.mHome .modes button[aria-pressed=true]{color:var(--night)}
+.mHome .modes button[aria-pressed=true]::before{background:linear-gradient(90deg,#ffc21a,var(--gold));box-shadow:none}
+.mHome .modes button[aria-pressed=true] svg{stroke:var(--night)}
+.mHome .modes button[aria-pressed=true] small{color:#5a4708}
+@media (hover:hover){.mHome .modes button:hover{transform:translateX(-6px)}.mHome .modes button:not([aria-pressed=true]):hover::before{background:linear-gradient(90deg,rgba(42,54,146,.96),rgba(30,40,118,.92))}.lgTabs button:not([aria-pressed=true]):hover{background:rgba(167,180,240,.16)}}
+.hFoot{display:flex;flex-direction:column;gap:8px;margin-top:clamp(2px,calc(.8*var(--vh)),10px)}
+.hTeam{display:flex;align-items:center;gap:12px;width:100%;min-width:0;min-height:58px;padding:8px 14px;border:1px solid rgba(255,210,63,.35);border-radius:14px;background:rgba(7,10,34,.6);text-align:start;line-height:1.25}
+.hTeam>span{display:flex;flex-direction:column;flex:1;min-width:0}
+.hTeam small{font-size:12px;color:#a7b4f0}
+.hTeam b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hTeam .rt{font-size:13px}
+.hTeam i{flex:none;font-style:normal;font-size:13px;font-weight:700;color:var(--gold)}
+.hLinks{display:flex;gap:8px}
+.hLinks .ghost{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;min-height:44px;font-size:15px;background:rgba(7,10,34,.55)}
+.hLinks svg,.vHead .back svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* a broadcast tag on the background match: who is playing and the score */
+.hLive{position:absolute;left:calc(16px + var(--sL));bottom:calc(16px + var(--sB));align-items:center;gap:10px;padding:6px 12px;border-radius:10px;background:rgba(7,10,34,.75);font-size:14px;font-weight:700;pointer-events:none}
+.hLive .on{display:inline-flex;align-items:center;gap:6px;color:#ff8da1}
+.hLive .on::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kick);animation:livePulse 1.6s ease-in-out infinite}
+.hLive em{font-style:normal;font-variant-numeric:tabular-nums;padding:0 8px;border-radius:6px;background:rgba(255,255,255,.12)}
+@keyframes livePulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.hLive .on::before{animation:none}.mHome .modes button{transition:none}}
+#menu[data-v=home] #iosTip{position:absolute;left:calc(16px + var(--sL));bottom:calc(58px + var(--sB));max-width:min(420px,calc(42*var(--vw)));margin:0;background:rgba(28,26,40,.9)}
+#menu:not([data-v=home]) #iosTip{display:none}
+.vHead{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.vHead h2{margin:0;font:400 clamp(28px,calc(3*var(--vw)),40px)/1.1 Lalezar,Changa,sans-serif;color:var(--gold);text-align:start}
+.vHead .back{display:inline-flex;align-items:center;gap:6px;width:auto;margin:0;min-height:42px;padding:0 16px 0 18px;font-size:15px}
+.mPrefs .mSet{padding:0;border:0;background:none}
+.mPrefs .mSet .row{grid-template-columns:86px minmax(0,1fr);margin-bottom:12px}
+.mPrefs .mSet .seg button{min-height:42px}
+.mHelp .keys{margin-top:0;padding-top:0;border-top:0}
+.keys2{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.9;color:#d6ddff}
+body.touch .keys2{display:none}
+.mHelp .tch{margin-top:0;padding-top:0;border-top:0}
 .mGrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
 .mSet{padding:14px;border:1px solid var(--line);border-radius:18px;background:rgba(7,10,34,.3)}
 .mSet .row{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:4px 10px;margin:0 0 8px}
@@ -304,9 +346,10 @@ details.help summary::before{content:"";width:0;height:0;border:6px solid transp
 details.help[open] summary::before{transform:rotate(-90deg)}
 details.help .keys{margin-top:6px;padding-top:0;border-top:0}
 details.help .tch{margin-top:6px;padding-top:0;border-top:0}
-@media (max-width:980px){:where(html:not(.rot)) .modes small{display:none}:where(html:not(.rot)) .modes button{min-height:48px;align-items:center}}@media (max-height:980px){:where(html.rot) .modes small{display:none}:where(html.rot) .modes button{min-height:48px;align-items:center}}
-@media (max-width:700px){:where(html:not(.rot)) .mGrid{grid-template-columns:1fr}:where(html:not(.rot)) .modes{flex-wrap:wrap}:where(html:not(.rot)) .modes button{flex:1 1 30%}:where(html:not(.rot)) .vs{grid-template-columns:1fr}:where(html:not(.rot)) .vs .x{display:none}}@media (max-height:700px){:where(html.rot) .mGrid{grid-template-columns:1fr}:where(html.rot) .modes{flex-wrap:wrap}:where(html.rot) .modes button{flex:1 1 30%}:where(html.rot) .vs{grid-template-columns:1fr}:where(html.rot) .vs .x{display:none}}
-@media (max-height:520px){:where(html:not(.rot)) #menu h1{font-size:38px}:where(html:not(.rot)) .mTop{margin-bottom:6px}:where(html:not(.rot)) .home .sub{font-size:13px}:where(html:not(.rot)) .modes{margin-bottom:8px}:where(html:not(.rot)) .modes button{min-height:42px}:where(html:not(.rot)) .club{min-height:60px}:where(html:not(.rot)) .mSet{padding:10px}:where(html:not(.rot)) .mSet .row{grid-template-columns:58px minmax(0,1fr);margin-bottom:6px}:where(html:not(.rot)) .mSet .row>span{font-size:13px}:where(html:not(.rot)) .mSet .seg button{min-height:34px;font-size:13px;white-space:nowrap}:where(html:not(.rot)) .mGrid{gap:12px}}@media (max-width:520px){:where(html.rot) #menu h1{font-size:38px}:where(html.rot) .mTop{margin-bottom:6px}:where(html.rot) .home .sub{font-size:13px}:where(html.rot) .modes{margin-bottom:8px}:where(html.rot) .modes button{min-height:42px}:where(html.rot) .club{min-height:60px}:where(html.rot) .mSet{padding:10px}:where(html.rot) .mSet .row{grid-template-columns:58px minmax(0,1fr);margin-bottom:6px}:where(html.rot) .mSet .row>span{font-size:13px}:where(html.rot) .mSet .seg button{min-height:34px;font-size:13px;white-space:nowrap}:where(html.rot) .mGrid{gap:12px}}
+@media (max-width:700px){:where(html:not(.rot)) .mGrid{grid-template-columns:1fr}:where(html:not(.rot)) .vs{grid-template-columns:1fr}:where(html:not(.rot)) .vs .x{display:none}}@media (max-height:700px){:where(html.rot) .mGrid{grid-template-columns:1fr}:where(html.rot) .vs{grid-template-columns:1fr}:where(html.rot) .vs .x{display:none}}
+@media (max-height:640px){:where(html:not(.rot)) .mHome .modes small{display:none}:where(html:not(.rot)) .mHome .sub{display:none}:where(html:not(.rot)) .mHome .modes button{min-height:46px}:where(html:not(.rot)) .mHome .modes svg{width:26px;height:26px}}@media (max-width:640px){:where(html.rot) .mHome .modes small{display:none}:where(html.rot) .mHome .sub{display:none}:where(html.rot) .mHome .modes button{min-height:46px}:where(html.rot) .mHome .modes svg{width:26px;height:26px}}
+@media (max-height:520px){:where(html:not(.rot)) .mHome{gap:6px;min-width:260px}:where(html:not(.rot)) .mHome h1{font-size:36px}:where(html:not(.rot)) .mHome .modes{gap:5px}:where(html:not(.rot)) .mHome .modes button{min-height:40px;padding:4px 16px}:where(html:not(.rot)) .mHome .modes b{font-size:21px}:where(html:not(.rot)) .mHome .modes svg{width:22px;height:22px}:where(html:not(.rot)) .hFoot{flex-direction:row;margin-top:2px}:where(html:not(.rot)) .hTeam{flex:1;min-height:46px;padding:4px 10px;gap:8px}:where(html:not(.rot)) .hTeam b{font-size:15px}:where(html:not(.rot)) .hTeam small,:where(html:not(.rot)) .hTeam i{display:none}:where(html:not(.rot)) .hLinks .ghost{flex:none;width:46px;min-height:46px;padding:0;font-size:0;gap:0}:where(html:not(.rot)) .vHead{margin-bottom:8px}:where(html:not(.rot)) .vHead h2{font-size:26px}:where(html:not(.rot)) .vHead .back{min-height:36px}:where(html:not(.rot)) .club{min-height:60px}:where(html:not(.rot)) .mSet{padding:10px}:where(html:not(.rot)) .mSet .row{grid-template-columns:58px minmax(0,1fr);margin-bottom:6px}:where(html:not(.rot)) .mSet .row>span{font-size:13px}:where(html:not(.rot)) .mSet .seg button{min-height:34px;font-size:13px;white-space:nowrap}:where(html:not(.rot)) .mGrid{gap:12px}}@media (max-width:520px){:where(html.rot) .mHome{gap:6px;min-width:260px}:where(html.rot) .mHome h1{font-size:36px}:where(html.rot) .mHome .modes{gap:5px}:where(html.rot) .mHome .modes button{min-height:40px;padding:4px 16px}:where(html.rot) .mHome .modes b{font-size:21px}:where(html.rot) .mHome .modes svg{width:22px;height:22px}:where(html.rot) .hFoot{flex-direction:row;margin-top:2px}:where(html.rot) .hTeam{flex:1;min-height:46px;padding:4px 10px;gap:8px}:where(html.rot) .hTeam b{font-size:15px}:where(html.rot) .hTeam small,:where(html.rot) .hTeam i{display:none}:where(html.rot) .hLinks .ghost{flex:none;width:46px;min-height:46px;padding:0;font-size:0;gap:0}:where(html.rot) .vHead{margin-bottom:8px}:where(html.rot) .vHead h2{font-size:26px}:where(html.rot) .vHead .back{min-height:36px}:where(html.rot) .club{min-height:60px}:where(html.rot) .mSet{padding:10px}:where(html.rot) .mSet .row{grid-template-columns:58px minmax(0,1fr);margin-bottom:6px}:where(html.rot) .mSet .row>span{font-size:13px}:where(html.rot) .mSet .seg button{min-height:34px;font-size:13px;white-space:nowrap}:where(html.rot) .mGrid{gap:12px}}
+@media (max-width:560px){:where(html:not(.rot)) #menu[data-v=home]{background:rgba(7,10,34,.62)}:where(html:not(.rot)) .mHome{width:100%;min-width:0;margin-inline:auto}:where(html:not(.rot)) .hLive{display:none!important}}@media (max-height:560px){:where(html.rot) #menu[data-v=home]{background:rgba(7,10,34,.62)}:where(html.rot) .mHome{width:100%;min-width:0;margin-inline:auto}:where(html.rot) .hLive{display:none!important}}
 
 /* ---------- player cards: silver under 80, gold 80 to 89, icy with a shine from 90 ---------- */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
@@ -572,20 +615,30 @@ html.rot .screen,html.rot .tw{touch-action:none}
   <button class="tbtn sm" id="bSkill">مهارة</button>
 </div>
 
-<div id="menu" class="screen on">
-  <div class="card home">
-    <div class="mTop">
-      <h1><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#141c55" stroke-width="5"/><polygon points="50,31 68,44 61,65 39,65 32,44" fill="#141c55"/><path d="M50 31V6M68 44l22-8M61 65l14 19M39 65L25 84M32 44l-22-8" stroke="#141c55" stroke-width="5" fill="none"/></svg>KORAKO</h1>
-      <p class="sub">كرة قدم 11 ضد 11 بالدوريات الخمسة الكبرى: العب ودية أو دوري أو كأس الأبطال، أو درّب فريق بمهنة مدرب.</p>
+<div id="menu" class="screen on" data-v="home">
+  <section class="mHome" aria-label="القائمة الرئيسية">
+    <h1><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#141c55" stroke-width="5"/><polygon points="50,31 68,44 61,65 39,65 32,44" fill="#141c55"/><path d="M50 31V6M68 44l22-8M61 65l14 19M39 65L25 84M32 44l-22-8" stroke="#141c55" stroke-width="5" fill="none"/></svg>KORAKO</h1>
+    <p class="sub">كرة قدم 11 ضد 11 بالدوريات الخمسة الكبرى</p>
+    <nav class="modes" id="modeSeg" aria-label="أوضاع اللعب">
+      <button data-v="friendly"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.3 2.4-1.3 3.9h-4l-1.3-3.9zM12 8V3.5M15.3 10.4l4.2-1.4M14 14.3l2.6 3.6M10 14.3l-2.6 3.6M8.7 10.4L4.5 9"/></svg><b>ودية</b><small>مباراة وحدة ضد أي فريق</small></button>
+      <button data-v="career"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 3h6v3H9zM8.5 11l2 2m0-2l-2 2M14 16.5a1.6 1.6 0 1 0 0-.1M10.5 16l3-3.5M13.5 12.5h-1.6m1.6 0v1.6"/></svg><b>مهنة مدرب</b><small>عقود ورواتب، صعود وهبوط، والإدارة تراقبك</small></button>
+      <button data-v="league"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="6.5" cy="6" r=".9"/><circle cx="6.5" cy="12" r=".9"/><circle cx="6.5" cy="18" r=".9"/></svg><b>دوري</b><small>موسم كامل بدوري فريقك</small></button>
+      <button data-v="cup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0zM7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7l-1-3.5h-5z"/></svg><b>كأس الأبطال</b><small>16 فريق، خروج مغلوب</small></button>
+      <button data-v="two"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19.5a5.5 5.5 0 0 1 11 0M14.5 14.6a4.6 4.6 0 0 1 6.5 4.9"/></svg><b>لاعبَين</b><small>اثنين على نفس الكيبورد</small></button>
+    </nav>
+    <div class="hFoot">
+      <button class="hTeam" id="hTeam"></button>
+      <div class="hLinks">
+        <button class="ghost" id="hPrefs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3L5.5 5.5"/></svg>الإعدادات</button>
+        <button class="ghost" id="hHelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.9 4.8l-.9 4.3a2 2 0 0 1-3.5.8L14.6 16H9.4l-1.9 1.9a2 2 0 0 1-3.5-.8l-.9-4.3A4 4 0 0 1 7 8z"/><path d="M8 10.5v3M6.5 12h3M15.5 11h.01M17.5 13h.01"/></svg>التحكم</button>
+      </div>
     </div>
-    <p id="iosTip">حتى تلعبها <b>بكل الشاشة بدون المتصفح</b>: اضغط زر المشاركة <svg viewBox="0 0 24 24" aria-label="مشاركة"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> بسفاري، وبعدين «إضافة إلى الشاشة الرئيسية» (Add to Home Screen)، وافتح اللعبة من أيقونة KORAKO.</p>
-    <div class="modes" id="modeSeg">
-      <button data-v="friendly"><b>ودية</b><small>مباراة وحدة ضد أي فريق</small></button>
-      <button data-v="career"><b>مهنة مدرب</b><small>عقود ورواتب، صعود وهبوط، والإدارة تراقبك</small></button>
-      <button data-v="league"><b>دوري</b><small>موسم كامل بدوري فريقك</small></button>
-      <button data-v="cup"><b>كأس الأبطال</b><small>16 فريق، خروج مغلوب</small></button>
-      <button data-v="two"><b>لاعبَين</b><small>اثنين على نفس الكيبورد</small></button>
-    </div>
+  </section>
+  <div class="hLive" id="hLive" aria-hidden="true"></div>
+  <p id="iosTip">حتى تلعبها <b>بكل الشاشة بدون المتصفح</b>: اضغط زر المشاركة <svg viewBox="0 0 24 24" aria-label="مشاركة"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> بسفاري، وبعدين «إضافة إلى الشاشة الرئيسية» (Add to Home Screen)، وافتح اللعبة من أيقونة KORAKO.</p>
+
+  <div class="card mSetup">
+    <div class="vHead"><button class="ghost back" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</button><h2 id="setTitle"></h2></div>
     <div class="mGrid">
       <section class="mPick" aria-label="الفرق">
         <div class="vs" id="vsBar"></div>
@@ -594,19 +647,12 @@ html.rot .screen,html.rot .tw{touch-action:none}
         <div class="lgTabs" id="lgTabs"></div>
         <div class="clubs" id="clubGrid"></div>
       </section>
-      <section class="mSet" aria-label="الإعدادات">
+      <section class="mSet" aria-label="المباراة">
         <div class="row"><span>الصعوبة</span>
           <div class="seg" id="diffSeg"><button id="d-easy" data-v="easy">سهل</button><button id="d-normal" data-v="normal">متوسط</button><button id="d-hard" data-v="hard">صعب</button></div>
         </div>
         <div class="row"><span>كل شوط</span>
           <div class="seg" id="durSeg"><button id="t-2" data-v="2">دقيقتين</button><button id="t-3" data-v="3">3 دقايق</button><button id="t-5" data-v="5">5 دقايق</button></div>
-        </div>
-        <div class="row"><span>المعلّق</span>
-          <div class="seg" id="commSeg"><button id="c-on" data-v="1">شغّال</button><button id="c-off" data-v="0">مطفي</button></div>
-        </div>
-        <div class="row"><span>الرسم</span>
-          <div class="seg" id="gfxSeg"><button data-v="3d">ثلاثي الأبعاد</button><button data-v="2d">كلاسيك</button></div>
-          <p class="hint" id="gfxHint"></p>
         </div>
         <div class="row"><span>الملعب</span>
           <div class="seg" id="stdSeg"><button data-v="big">الكبير</button><button data-v="pop">الشعبي</button><button data-v="mod">الحديث</button></div>
@@ -617,38 +663,57 @@ html.rot .screen,html.rot .tw{touch-action:none}
         <div class="row"><span>الجو</span>
           <div class="seg" id="wxSeg"><button data-v="clear">صافي</button><button data-v="rain">مطر</button><button data-v="snow">ثلج</button></div>
         </div>
-        <div class="row"><span>الشعارات</span>
-          <button class="ghost" id="logoOpen">⤓ تنزيل الشعارات</button>
-          <p class="hint" id="logoHint"></p>
-        </div>
+        <p class="twoKeys"><b>لاعبَين على نفس الجهاز:</b> الأول (<span class="c0">الأصفر</span>) بـ <kbd>W A S D</kbd>، والثاني (<span class="c1">الأزرق</span>) بالأسهم. كل الأزرار بشاشة «التحكم».</p>
         <div class="carSum" id="carSum" hidden></div>
         <button class="big" id="startBtn">التالي: التشكيلة</button>
         <button class="ghost" id="carNew" hidden></button>
       </section>
     </div>
-    <p class="twoKeys"><b>لاعبَين على نفس الجهاز:</b> الأول (<span class="c0">الأصفر</span>) يلعب بـ <kbd>W A S D</kbd> و<kbd>G</kbd> تمرير و<kbd>H</kbd> شوت و<kbd>T</kbd> بينية و<kbd>Y</kbd> عالية و<kbd>B</kbd> مهارة و<kbd>Shift</kbd> اليسار ركض و<kbd>Q</kbd> تبديل.
+  </div>
+
+  <div class="card mPrefs">
+    <div class="vHead"><button class="ghost back" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</button><h2>الإعدادات</h2></div>
+    <div class="mSet">
+      <div class="row"><span>الموسيقى</span>
+        <div class="seg" id="musSeg"><button data-v="1">شغّالة</button><button data-v="0">مطفية</button></div>
+        <p class="hint">موسيقى هادئة بالقوائم بس، وتسكت لمن تبدي المباراة.</p>
+      </div>
+      <div class="row"><span>المعلّق</span>
+        <div class="seg" id="commSeg"><button id="c-on" data-v="1">شغّال</button><button id="c-off" data-v="0">مطفي</button></div>
+      </div>
+      <div class="row"><span>الرسم</span>
+        <div class="seg" id="gfxSeg"><button data-v="3d">ثلاثي الأبعاد</button><button data-v="2d">كلاسيك</button></div>
+        <p class="hint" id="gfxHint"></p>
+      </div>
+      <div class="row"><span>الشعارات</span>
+        <button class="ghost" id="logoOpen">⤓ تنزيل الشعارات</button>
+        <p class="hint" id="logoHint"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mHelp">
+    <div class="vHead"><button class="ghost back" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</button><h2>التحكم</h2></div>
+    <div class="keys">
+      <span class="h"></span><span class="h">الكيبورد</span><span class="h">يد البلي</span>
+      <span>الحركة</span><span><kbd>← ↑ ↓ →</kbd></span><span>الأنالوگ اليسار أو الأسهم</span>
+      <span>تمرير</span><span><kbd>X</kbd></span><span><i class="ps x">✕</i></span>
+      <span>شوت (مطوّل للقوة، وخفيف يصير مقوّس)</span><span><kbd>Space</kbd></span><span><i class="ps ci"></i></span>
+      <span>بالدفاع: قطع</span><span><kbd>X</kbd></span><span><i class="ps ci"></i></span>
+      <span>بالدفاع: تبديل اللاعب</span><span><kbd>Space</kbd> <kbd>Q</kbd></span><span><i class="ps x">✕</i> <kbd>L1</kbd></span>
+      <span>ركض</span><span><kbd>Shift</kbd></span><span><kbd>R2</kbd> <kbd>R1</kbd></span>
+      <span>تمريرة بينية، وبالدفاع ضغط ثاني</span><span><kbd>C</kbd></span><span><i class="ps tri"></i></span>
+      <span>كرة عالية أو عرضية</span><span><kbd>V</kbd></span><span><i class="ps sq"></i></span>
+      <span>مهارة</span><span><kbd>Z</kbd></span><span><kbd>L2</kbd></span>
+      <span>تبديل اللاعب بأي وكت</span><span><kbd>Q</kbd></span><span><kbd>L1</kbd></span>
+      <span>إيقاف</span><span><kbd>Esc</kbd></span><span><kbd>Options</kbd></span>
+      <span>التنقل بالقوائم</span><span><kbd>Tab</kbd></span><span>الأسهم، و<i class="ps x">✕</i> للاختيار</span>
+    </div>
+    <p class="keys2"><b>لاعبَين على نفس الجهاز:</b> الأول (<span class="c0">الأصفر</span>) يلعب بـ <kbd>W A S D</kbd> و<kbd>G</kbd> تمرير و<kbd>H</kbd> شوت و<kbd>T</kbd> بينية و<kbd>Y</kbd> عالية و<kbd>B</kbd> مهارة و<kbd>Shift</kbd> اليسار ركض و<kbd>Q</kbd> تبديل.
       الثاني (<span class="c1">الأزرق</span>) بالأسهم و<kbd>K</kbd> تمرير و<kbd>L</kbd> شوت و<kbd>I</kbd> بينية و<kbd>O</kbd> عالية و<kbd>U</kbd> مهارة و<kbd>J</kbd> ركض و<kbd>M</kbd> تبديل.
       أو يدّين بلي: الأولى للأول والثانية للثاني.</p>
-    <details class="help">
-      <summary>التحكم</summary>
-      <div class="keys">
-        <span class="h"></span><span class="h">الكيبورد</span><span class="h">يد البلي</span>
-        <span>الحركة</span><span><kbd>← ↑ ↓ →</kbd></span><span>الأنالوگ اليسار أو الأسهم</span>
-        <span>تمرير</span><span><kbd>X</kbd></span><span><i class="ps x">✕</i></span>
-        <span>شوت (مطوّل للقوة، وخفيف يصير مقوّس)</span><span><kbd>Space</kbd></span><span><i class="ps ci"></i></span>
-        <span>بالدفاع: قطع</span><span><kbd>X</kbd></span><span><i class="ps ci"></i></span>
-        <span>بالدفاع: تبديل اللاعب</span><span><kbd>Space</kbd> <kbd>Q</kbd></span><span><i class="ps x">✕</i> <kbd>L1</kbd></span>
-        <span>ركض</span><span><kbd>Shift</kbd></span><span><kbd>R2</kbd> <kbd>R1</kbd></span>
-        <span>تمريرة بينية، وبالدفاع ضغط ثاني</span><span><kbd>C</kbd></span><span><i class="ps tri"></i></span>
-        <span>كرة عالية أو عرضية</span><span><kbd>V</kbd></span><span><i class="ps sq"></i></span>
-        <span>مهارة</span><span><kbd>Z</kbd></span><span><kbd>L2</kbd></span>
-        <span>تبديل اللاعب بأي وكت</span><span><kbd>Q</kbd></span><span><kbd>L1</kbd></span>
-        <span>إيقاف</span><span><kbd>Esc</kbd></span><span><kbd>Options</kbd></span>
-        <span>التنقل بالقوائم</span><span><kbd>Tab</kbd></span><span>الأسهم، و<i class="ps x">✕</i> للاختيار</span>
-      </div>
-      <p class="tch">اسحب بإبهامك باليسار حتى تتحرك، والأزرار باليمين للشوت والتمرير والركض، والبينية والعالية (عرضية من الجناح) والمهارة. الشوت الخفيف يطلع مقوّس. بالدفاع زر التمرير يصير «قطع» وزر الشوت «تبديل» والبينية «ضغط».</p>
-      <p id="padMsg">تگدر تلعب بيد البلي: وصّلها بالسلك أو بالبلوتوث ودوس أي زر بيها.</p>
-    </details>
+    <p class="tch">اسحب بإبهامك باليسار حتى تتحرك، والأزرار باليمين للشوت والتمرير والركض، والبينية والعالية (عرضية من الجناح) والمهارة. الشوت الخفيف يطلع مقوّس. بالدفاع زر التمرير يصير «قطع» وزر الشوت «تبديل» والبينية «ضغط».</p>
+    <p id="padMsg">تگدر تلعب بيد البلي: وصّلها بالسلك أو بالبلوتوث ودوس أي زر بيها.</p>
   </div>
 </div>
 
@@ -1392,6 +1457,75 @@ function toggleMute(){
   muted=!muted;initAudio();if(master)master.gain.value=muted?0:.7;if(muted)hush();
   try{localStorage.setItem('tooba-mute',muted?'1':'0');}catch(e){}
   setMuteIcon();
+}
+
+// ---------- menu music: calm chords made in code (no sound files), only while a menu is open ----------
+// Four slow chords in D major, two bars each at 72 beats a minute: a soft pad, a low note under it and a
+// few bell notes from the chord that echo. It fades in on the menus and fades out when a match starts.
+const MUS={on:false,g:null,tid:0,next:0,step:0};
+const MCH=[ // [bass, pad notes, bell notes] as MIDI numbers
+  [38,[57,61,64,66],[69,73,76,78]], // D major 9
+  [35,[54,57,61,62],[66,69,73,74]], // B minor 9
+  [43,[54,57,59,62],[69,71,74,78]], // G major 9
+  [45,[52,59,62,64],[69,71,74,76]]  // A sus
+];
+const MSTEP=60/72/2; // an eighth note
+const mhz=n=>440*Math.pow(2,(n-69)/12);
+function musBus(){
+  if(MUS.g)return;
+  MUS.g=AC.createGain();MUS.g.gain.value=0;MUS.g.connect(master);
+  // a room: a short burst of fading noise as the reverb's echo
+  const len=AC.sampleRate*3,ir=AC.createBuffer(2,len,AC.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);}
+  const rv=AC.createConvolver(),wet=AC.createGain();rv.buffer=ir;wet.gain.value=.45;
+  MUS.dry=AC.createGain();MUS.dry.connect(MUS.g);MUS.dry.connect(rv);rv.connect(wet);wet.connect(MUS.g);
+  // the bells also echo three eighths later, a little darker each time
+  const dl=AC.createDelay(2),fb=AC.createGain(),lp=AC.createBiquadFilter();
+  dl.delayTime.value=MSTEP*3;fb.gain.value=.32;lp.type='lowpass';lp.frequency.value=2400;
+  MUS.bell=AC.createGain();MUS.bell.connect(MUS.dry);MUS.bell.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(MUS.dry);
+}
+function musNote(f,t,dur,vol,type,att,rel,cut,out){
+  const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
+  let last=o;
+  if(cut){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=cut;lp.Q.value=.4;o.connect(lp);last=lp;}
+  last.connect(g);g.connect(out||MUS.dry);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);
+  g.gain.setValueAtTime(vol,t+Math.max(att,dur-rel));g.gain.linearRampToValueAtTime(0,t+dur);
+  o.start(t);o.stop(t+dur+.05);
+}
+function musStep(t){
+  const per=16,ci=Math.floor(MUS.step/per)%MCH.length,k=MUS.step%per,ch=MCH[ci],len=per*MSTEP;
+  if(k===0){
+    for(const n of ch[1]){musNote(mhz(n)*1.003,t,len+1.6,.022,'sawtooth',1.6,2.2,900);musNote(mhz(n),t,len+1.6,.03,'triangle',1.6,2.2,1400);}
+    musNote(mhz(ch[0]),t,len+.8,.09,'sine',.25,1.4);
+  }
+  // bells: now and then a note from the chord, more often on the beat, and a little run up at the end of a chord
+  const run=k>=12&&MUS.step%(per*2)>=per,p=run?.55:k%2?.12:.3;
+  if(Math.random()<p){
+    const n=ch[2][run?(k-12)%4:Math.floor(Math.random()*4)],f=mhz(n),v=.03+Math.random()*.02;
+    musNote(f,t,1.8,v,'sine',.008,1.75,0,MUS.bell);musNote(f*2,t,.7,v*.25,'sine',.004,.68,0,MUS.bell);
+  }
+  MUS.step++;
+}
+function musTick(){
+  if(!MUS.on||!AC)return;
+  while(MUS.next<AC.currentTime+1.2){musStep(MUS.next);MUS.next+=MSTEP;}
+}
+// on when the music is switched on, a menu is open (the background match), the sound is on and the page is shown
+function music(){
+  if(!AC)return;
+  const want=settings.music!==false&&demo&&!muted&&!document.hidden&&AC.state==='running';
+  if(want===MUS.on)return;
+  MUS.on=want;musBus();
+  const t=AC.currentTime;MUS.g.gain.cancelScheduledValues(t);MUS.g.gain.setValueAtTime(MUS.g.gain.value,t);
+  if(want){
+    MUS.g.gain.setTargetAtTime(.8,t,1.5);
+    if(MUS.next<t)MUS.next=t+.1;
+    clearInterval(MUS.tid);MUS.tid=setInterval(musTick,250);musTick();
+  }else{
+    MUS.g.gain.setTargetAtTime(0,t,.45);
+    clearInterval(MUS.tid);MUS.tid=0;
+  }
 }
 
 // ---------- commentator ----------
@@ -2776,10 +2910,11 @@ function bcr(el){
   const r=el.getBoundingClientRect();if(!ROT)return r;
   const W=innerWidth;return{left:r.top,right:r.bottom,top:W-r.right,bottom:W-r.left,width:r.height,height:r.width};
 }
-// on wide screens the menu card covers the right side, so the demo match is centred in the space left of it
+// on the menu's home view the column of modes covers the right side, so the demo match is centred in the space left of it
 function viewW(){
-  if(!demo||vw<=760||!$('menu').classList.contains('on'))return vw;
-  const r=bcr($('menu').querySelector('.card'));
+  const m=$('menu');
+  if(!demo||vw<=560||!m.classList.contains('on')||m.dataset.v!=='home')return vw;
+  const r=bcr(m.querySelector('.mHome'));
   return r.left>200?r.left:vw;
 }
 function updCam(dt){
@@ -2787,7 +2922,7 @@ function updCam(dt){
   if(!demo&&human&&S.phase==='play'&&!S.two){tx=ball.x*.8+human.x*.2;ty=ball.y*.8+human.y*.2;}
   if(S.pen){tx=ball.x+dirOf(S.pen.t)*130;ty=W/2;} // penalty: frame the taker and the goal
   const cl=S.phase==='goal'&&S.cel&&!demo;if(cl){tx=S.cel.p.x;ty=S.cel.p.y;}
-  CAM.zm=(CAM.zm||1)+((S.phase==='replay'?1.35:cl?1.22:1)-(CAM.zm||1))*Math.min(1,dt*2.5);
+  CAM.zm=(CAM.zm||1)+((S.phase==='replay'?1.35:cl?1.22:demo?1.3:1)-(CAM.zm||1))*Math.min(1,dt*2.5);
   const a=Math.min(1,dt*3);CAM.tx+=(tx-CAM.tx)*a;CAM.ty+=(ty-CAM.ty)*a;
   const w=viewW();CAM.F=Math.min(w*1.1,vh*2.1)*(CAM.zm||1);
   const half=w*CN/(2*CAM.F);
@@ -3709,6 +3844,38 @@ function props3(p,hand){
   f.fl.position.set(hand[0],up?ey:ey+3.4*BODY,hand[2]);f.fl.quaternion.copy(cam.quaternion);
   f.fl.scale.x=up?1+Math.sin(performance.now()/90)*.12:.7;
 }
+// the match camera: the same as the canvas (position, direction and focal length), with the centre of the view where P() puts it
+function tv3(cam){
+  cam.position.set(CAM.x,CAM.z,CAM.y);cam.lookAt(CAM.x,CAM.z+CAM.fz*100,CAM.y+CAM.fy*100);
+  const n=4,F=CAM.F;
+  cam.projectionMatrix.makePerspective(-CAM.SX*n/F,(vw-CAM.SX)*n/F,CAM.SY*n/F,-(vh-CAM.SY)*n/F,n,30000);
+  cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+  return{x:CAM.tx,y:CAM.ty,half:viewW()*CN/(2*F)};
+}
+// The menu camera films the background match like TV pictures between plays: low and close, at pitch level,
+// high and wide, from near the corner. It cuts to the next shot every few seconds, follows the ball a little ahead,
+// and always looks across toward the far stand, because the near touchline has no stand behind it.
+const CINE={i:-1,t:0,last:0,x:L/2,y:W/2,a:0};
+const SHOTS=[ // d: distance, h: height, a: angle round from straight across (+ toward the right-hand goal), s: drift a second, fov, lz: height looked at
+  {d:280,h:50,a:.34,s:-.035,fov:24,lz:17},
+  {d:190,h:28,a:-.4,s:.03,fov:23,lz:19},
+  {d:620,h:250,a:.08,s:.02,fov:30,lz:0},
+  {d:340,h:90,a:-.82,s:.045,fov:25,lz:12}
+];
+function cine3(cam){
+  const now=performance.now()/1000,dt=CINE.last?Math.min(.1,now-CINE.last):0;CINE.last=now;
+  const bx=clamp(ball.x+ball.vx*.3,60,L-60),by=clamp(ball.y+ball.vy*.3,90,W-90);
+  if((CINE.t-=dt)<=0){CINE.i=(CINE.i+1)%SHOTS.length;CINE.t=6.5+Math.random()*3;CINE.x=bx;CINE.y=by;CINE.a=SHOTS[CINE.i].a;}
+  const s=SHOTS[CINE.i],k=Math.min(1,dt*1.7);
+  CINE.x+=(bx-CINE.x)*k;CINE.y+=(by-CINE.y)*k;CINE.a=clamp(CINE.a+s.s*dt,-1.1,1.1);
+  cam.position.set(CINE.x+Math.sin(CINE.a)*s.d,s.h,CINE.y+Math.cos(CINE.a)*s.d);
+  cam.lookAt(CINE.x,s.lz,CINE.y);
+  // the picture is centred in the part of the screen the menu leaves open
+  const w=viewW(),n=4,F=vh/2/Math.tan(s.fov*Math.PI/360),SX=w/2,SY=vh/2;
+  cam.projectionMatrix.makePerspective(-SX*n/F,(vw-SX)*n/F,SY*n/F,-(vh-SY)*n/F,n,30000);
+  cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+  return{x:CINE.x,y:CINE.y,half:s.d*w/(2*F)*1.3};
+}
 function draw3D(){
   const {R,sc,cam}=G3;
   if(G3.w!==vw||G3.h!==vh){G3.w=vw;G3.h=vh;R.setSize(vw,vh,false);}
@@ -3721,16 +3888,12 @@ function draw3D(){
   if(G3.pitchK!==(settings.wx==='snow'))paintPitch();
   applyEnv3();crowdTex3();
   const bm=settings.wx==='snow'?G3.ballO:G3.ballW;if(G3.ball.material.map!==bm){G3.ball.material.map=bm;G3.ball.material.needsUpdate=true;}
-  // the same camera as the canvas: position, direction and focal length, with the centre of the view where P() puts it
-  cam.position.set(CAM.x,CAM.z,CAM.y);cam.lookAt(CAM.x,CAM.z+CAM.fz*100,CAM.y+CAM.fy*100);
-  const n=4,F=CAM.F;
-  cam.projectionMatrix.makePerspective(-CAM.SX*n/F,(vw-CAM.SX)*n/F,CAM.SY*n/F,-(vh-CAM.SY)*n/F,n,30000);
-  cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+  const V=demo?cine3(cam):tv3(cam);
   // the shadow-casting light follows the view, so its shadow map is spent where we look
-  const e=G3.envK,half=viewW()*CN/(2*F),hw=Math.round(Math.min(1000,half*1.5+170)/20)*20,tx=Math.round(CAM.tx/8)*8,ty=Math.round(CAM.ty/8)*8,sun=G3.sun,sc2=sun.shadow.camera;
+  const e=G3.envK,half=V.half,hw=Math.round(Math.min(1000,half*1.5+170)/20)*20,tx=Math.round(V.x/8)*8,ty=Math.round(V.y/8)*8,sun=G3.sun,sc2=sun.shadow.camera;
   sun.target.position.set(tx,0,ty);sun.position.set(tx+e.sd[0],e.sd[1],ty+e.sd[2]);
   if(sc2.right!==hw){sc2.left=-hw;sc2.right=hw;sc2.top=hw*.9;sc2.bottom=-hw*.9;sc2.updateProjectionMatrix();}
-  wx3(half,CAM.tx,CAM.ty);
+  wx3(half,V.x,V.y);
   crowd3();
   // players and officials
   const all=players.concat(refs),seen=new Set();
@@ -5110,8 +5273,14 @@ const seaLbl=()=>seaMatch.mode==='career'?(seaMatch.ko?'كأس الأبطال':'
 // ---------- HUD / screens ----------
 let hudKey='',ownsShown=null,toastT=0;
 function toast(t,cls,ms){const el=$('toast');el.textContent=t;el.className='on '+(cls||'');clearTimeout(toastT);toastT=setTimeout(()=>{el.className='';},ms||1100);}
+let liveKey='';
 function updHUD(){
-  if(demo)return;
+  if(demo){
+    if($('menu').dataset.v!=='home'||!T[0]||!T[1])return;
+    const k=T[0].club.id+S.score.join('-')+T[1].club.id;if(k===liveKey)return;liveKey=k;
+    $('hLive').innerHTML='<span class="on">مباشر</span><b>'+T[0].club.short+'</b><em dir="ltr">'+S.score[1]+' - '+S.score[0]+'</em><b>'+T[1].club.short+'</b>';
+    return;
+  }
   const gm=gameMin(),sec=Math.floor(gm*60),clk=String(sec/60|0).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
   const key=S.score.join('-')+clk;
   if(key!==hudKey){hudKey=key;$('s0').textContent=S.score[0];$('s1').textContent=S.score[1];$('clk').textContent=clk;}
@@ -5123,6 +5292,14 @@ function showScreen(id){
   document.body.classList.toggle('menu',id==='menu'||id==='season'||id==='career'||id==='roster'||id==='logos'||(id==='squad'&&sqMode==='pre'));
   document.body.classList.toggle('playing',!id);
 }
+const MODEN={friendly:'ودية',career:'مهنة مدرب',league:'دوري',cup:'كأس الأبطال',two:'لاعبَين'};
+// the menu has four views: home (the modes), setup (teams and match), prefs and help
+function menuView(v){
+  const m=$('menu');if(m.dataset.v===v)return;
+  m.dataset.v=v;m.scrollTop=0;padFocus(null);liveKey='';
+  if(v==='setup')syncSeg();
+}
+function menuBack(){if($('menu').classList.contains('on')&&$('menu').dataset.v!=='home')menuView('home');}
 function syncSeg(){
   for(const b of document.querySelectorAll('#diffSeg button'))b.setAttribute('aria-pressed',String(b.dataset.v===settings.diff));
   for(const b of document.querySelectorAll('#durSeg button'))b.setAttribute('aria-pressed',String(+b.dataset.v===settings.dur));
@@ -5133,6 +5310,8 @@ function syncSeg(){
   document.body.classList.toggle('solo',m==='league'||m==='cup'||m==='career');
   $('startBtn').textContent=m==='league'?(SEAS.league?'كمّل الدوري':'ابدأ الدوري'):m==='cup'?(SEAS.cup?'كمّل كأس الأبطال':'ابدأ كأس الأبطال'):m==='career'?(CAR?'كمّل المهنة':'ابدأ المهنة مع '+(CMAP[settings.club]||CLUBS[0]).short):'التالي: التشكيلة';
   for(const b of document.querySelectorAll('#commSeg button'))b.setAttribute('aria-pressed',String((b.dataset.v==='1')===(settings.comm!==false)));
+  for(const b of document.querySelectorAll('#musSeg button'))b.setAttribute('aria-pressed',String((b.dataset.v==='1')===(settings.music!==false)));
+  $('setTitle').textContent=MODEN[m]||'ودية';
   for(const k of['std','tod','wx'])for(const b of document.querySelectorAll('#'+k+'Seg button'))b.setAttribute('aria-pressed',String(b.dataset.v===settings[k]));
   syncClubs();carSumSync();
 }
@@ -5167,10 +5346,11 @@ function toMenu(){
   demo=true;if(human)human.human=false;human=null;
   if(HC[1].p){HC[1].p.human=false;HC[1].p=null;}S.two=false;
   hush();S.rp=null;S.so=null;recClear();seaMatch=null;fixOpp=null;ROST=null;$('replay').classList.remove('on');$('soBar').classList.remove('on');
-  demoTeams();showScreen('menu');setupKickoff(Math.random()<.5?0:1);
+  demoTeams();menuView('home');showScreen('menu');setupKickoff(Math.random()<.5?0:1);
 }
 function togglePause(){
-  if(demo||S.phase==='over'||S.phase==='half')return;
+  if(demo){menuBack();return;}
+  if(S.phase==='over'||S.phase==='half')return;
   if(S.phase==='paused'){S.phase=pausedFrom;showScreen(null);}
   else{pausedFrom=S.phase;S.phase='paused';showScreen('pause');keys.clear();hush();}
 }
@@ -5754,6 +5934,9 @@ function syncClubs(){
   $('clubGrid').innerHTML=(mSide==='opp'?'<button class="club" data-v="rand" aria-pressed="'+(settings.opp==='rand')+'"><span class="crest q">؟</span><span>عشوائي</span></button>':'')+
     LGBY[mLg].clubs.map(c=>'<button class="club" data-v="'+c.id+'" aria-pressed="'+(sel===c.id)+'"'+(mSide==='opp'&&c.id===settings.club?' disabled':'')+'>'+crestHTML(c)+'<span>'+c.short+'</span>'+rateTag(c)+'</button>').join('');
   $('pickHint').textContent=saved?'عندك مهنة محفوظة مع '+saved.name+'. «كمّل المهنة» يرجعك إلها، وإذا تريد تبدي من جديد اختار الفريق ودوس «مهنة جديدة».':mSide==='me'?(solo?'اختار الدوري وبعدين الفريق.':'اختار الدوري وبعدين فريقك. دوس على «الخصم» حتى تختار ضد منو تلعب.'):'هسه تختار الخصم: اختار الدوري وبعدين الفريق، أو خلّيه عشوائي.';
+  // the home view's team button: your club, or the club of the saved career
+  const hc=saved||me;
+  $('hTeam').innerHTML=crestSVG(hc,38)+'<span><small>'+(saved?'مهنتك المحفوظة':'فريقك')+'</small><b>'+hc.name+'</b></span>'+rateTag(hc)+'<i>تغيير</i>';
 }
 function carSumSync(){
   const on=settings.mode==='career'&&!!CAR;
@@ -5764,6 +5947,7 @@ function carSumSync(){
   $('carNew').textContent=carNewArm?'متأكد؟ المهنة القديمة راح تنمسح. دوس مرة ثانية':'مهنة جديدة مع '+(CMAP[settings.club]||CLUBS[0]).name;
   $('carNew').classList.toggle('warn',carNewArm);
 }
+function menuGo(){const v=$('menu').dataset.v;if(v==='home')menuView('setup');else if(v==='setup')$('startBtn').click();}
 function startFromMenu(){
   seaMatch=null;fixOpp=null;
   const m=settings.mode;
@@ -5850,7 +6034,7 @@ addEventListener('keydown',e=>{
   if(e.repeat&&keys.has(e.code))return;
   keys.add(e.code);tapped.add(e.code);
   if(e.code==='Escape'||e.code==='KeyP')togglePause();
-  if(e.code==='Enter'&&demo&&!(e.target&&e.target.closest&&e.target.closest('button,summary'))){if($('menu').classList.contains('on'))$('startBtn').click();else if($('squad').classList.contains('on'))startMatch();}
+  if(e.code==='Enter'&&demo&&!(e.target&&e.target.closest&&e.target.closest('button,summary'))){if($('menu').classList.contains('on'))menuGo();else if($('squad').classList.contains('on'))startMatch();}
 });
 addEventListener('keyup',e=>keys.delete(e.code));
 addEventListener('blur',()=>{keys.clear();tb.pass=tb.shoot=tb.run=false;});
@@ -6135,10 +6319,17 @@ $('hSquadBtn').addEventListener('click',()=>openSquad('match'));
 $('backBtn').addEventListener('click',()=>{if(seaMatch){const c=seaMatch.mode==='career';seaMatch=null;fixOpp=null;if(c)openCareer();else openSeason();}else showScreen('menu');});
 $('squadBtn').addEventListener('click',()=>openSquad('match'));
 $('againBtn').addEventListener('click',()=>{if(S.sea==='career')openCareer();else if(S.sea)openSeason();else startMatch();});
-$('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;settings.mode=b.dataset.v;saveSettings();syncSeg();});
+addEventListener('pointerdown',()=>initAudio(),true);
+addEventListener('keydown',()=>initAudio(),true);
+$('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;settings.mode=b.dataset.v;saveSettings();syncSeg();menuView('setup');});
+$('hTeam').addEventListener('click',()=>menuView('setup'));
+$('hPrefs').addEventListener('click',()=>menuView('prefs'));
+$('hHelp').addEventListener('click',()=>menuView('help'));
+$('menu').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)menuView(b.dataset.go);});
+$('musSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;settings.music=b.dataset.v==='1';saveSettings();syncSeg();initAudio();music();});
 $('sePlay').addEventListener('click',playSeason);
 $('seNew').addEventListener('click',()=>{const m=settings.mode==='cup'?'cup':'league';SEAS[m]=newSeason(m,settings.club);seaAdvance(SEAS[m]);saveSeas();openSeason();});
-$('seMenu').addEventListener('click',()=>showScreen('menu'));
+$('seMenu').addEventListener('click',()=>{menuView('home');showScreen('menu');});
 $('restartBtn').addEventListener('click',startMatch);
 $('resumeBtn').addEventListener('click',togglePause);
 $('pauseBtn').addEventListener('click',togglePause);
@@ -6183,7 +6374,7 @@ function frame(now){
   readInput();
   if(inp.pauseDown)togglePause();
   if(inp.passDown){
-    if(demo&&$('menu').classList.contains('on')){$('startBtn').click();inp.passDown=false;}
+    if(demo&&$('menu').classList.contains('on')){menuGo();inp.passDown=false;}
     else if(demo&&$('squad').classList.contains('on')){startMatch();inp.passDown=false;}
     else if(S.phase==='paused'){togglePause();inp.passDown=false;}
     else if(S.phase==='over'){$('againBtn').click();inp.passDown=false;}
@@ -6193,7 +6384,7 @@ function frame(now){
   if(S.phase==='replay'){if(inp.passDown||inp.shootDown)endReplay();else if(!upright)playReplay(dt);}
   else if(!upright&&S.phase!=='paused'&&S.phase!=='over'&&S.phase!=='half'){const n=Math.max(1,Math.ceil(dt*120));for(let i=0;i<n;i++)update(dt/n,i===0);recFrame(dt);}
   if(!demo&&S.phase==='play'){commIdle(dt);if((S.chantT=(S.chantT||20)-dt)<=0){S.chantT=24+Math.random()*26;if(!muted)sChant();}}
-  updParticles(dt);updCrowd(dt);updCam(dt);render();updHUD();
+  updParticles(dt);updCrowd(dt);updCam(dt);render();updHUD();music();
   if(AC&&crowdG&&(crowdT-=dt)<=0){crowdT=.25;const near=1-Math.min(1,Math.min(ball.x,L-ball.x)/600);crowdG.gain.setTargetAtTime(.025+.07*near*(demo?.4:1),AC.currentTime,.4);if(rainG)rainG.gain.setTargetAtTime(settings.wx==='rain'?(demo?.02:.045):0,AC.currentTime,.6);}
   requestAnimationFrame(frame);
 }
