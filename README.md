@@ -2,7 +2,7 @@
 
 **لعبة كرة قدم 3D مجانية بالمتصفح، بدون تنزيل.**
 
-## ▶️ العب هسه: [tvraad671-hub.github.io](https://tvraad671-hub.github.io/)
+## ▶️ العب هسه: [korako.netlify.app](https://korako.netlify.app/)
 
 KORAKO (كوراكو) لعبة كرة قدم 11 ضد 11 تشتغل بالمتصفح، على الموبايل والكمبيوتر ويد البلي.
 
@@ -17,4 +17,4 @@ KORAKO (كوراكو) لعبة كرة قدم 11 ضد 11 تشتغل بالمتص�
 
 **KORAKO** is a free 3D football (soccer) game that runs in the browser, with an Arabic interface. Play a friendly, a league season, a 16-team cup or a coach career, on a phone, a PC or with a gamepad.
 
-**Play KORAKO:** https://tvraad671-hub.github.io/
+**Play KORAKO:** https://korako.netlify.app/
